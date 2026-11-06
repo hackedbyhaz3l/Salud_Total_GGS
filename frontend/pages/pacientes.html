@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+
+                                                            <!-- =============================== -->
+                                                            <!--  |  PACIENTES — SALUD TOTAL  |  -->
+                                                            <!-- =============================== -->
+
+                                <!--  1.-Lista, búsqueda, registro y edición de pacientes. La lógica está en js/pacientes.js.  -->
+
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salud Total | Pacientes</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/modulos.css">
+</head>
+<body>
+
+
+
+  
+
+
+                                                                     <!-- ============ -->
+                                                                     <!--  |  MENÚ  |  -->
+                                                                     <!-- ============ -->
+                                                   <!--  1.- Lo dibuja layout.js según el rol del usuario.  -->
+  <nav id="nav"></nav>
+
+
+
+
+
+
+                                                                   <!-- ================= -->
+                                                                   <!--  |  CONTENIDO  |  -->
+                                                                   <!-- ================= -->
+  <main>
+    <div class="titulo-modulo">
+      <h2>Pacientes</h2>
+      <button id="btnNuevo" class="btn" hidden>+ Nuevo paciente</button>
+    </div>
+
+                                       <!--  1.-  Formulario para registrar o editar (solo Recepción y Administrador).  -->
+    <section id="panelForm" class="panel">
+      <h3 id="tituloForm">Nuevo paciente</h3>
+      <form id="formPaciente" novalidate>
+        <div class="form-grid">
+          <div class="campo"><label for="f_nombre">Nombre completo *</label><input id="f_nombre" maxlength="150" required></div>
+          <div class="campo"><label for="f_nacimiento">Fecha de nacimiento</label><input id="f_nacimiento" type="date"></div>
+          <div class="campo"><label for="f_sexo">Sexo</label>
+            <select id="f_sexo"><option value="">—</option><option value="M">Masculino</option><option value="F">Femenino</option><option value="O">Otro</option></select>
+          </div>
+          <div class="campo"><label for="f_telefono">Teléfono</label><input id="f_telefono" maxlength="20"></div>
+          <div class="campo"><label for="f_email">Correo</label><input id="f_email" type="email"></div>
+          <div class="campo"><label for="f_direccion">Dirección</label><input id="f_direccion" maxlength="200"></div>
+        </div>
+        <div class="acciones">
+          <button type="submit" class="btn" id="btnGuardar">Guardar</button>
+          <button type="button" class="btn sec" id="btnCancelar">Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+                                                               <!-- 1.- Búsqueda por nombre.  -->
+    <div class="toolbar">
+      <div class="campo"><label for="buscar">Buscar</label><input id="buscar" placeholder="Nombre del paciente" autocomplete="off"></div>
+    </div>
+
+                                                         <!--  2.- Lista de pacientes (de 10 en 10).  -->
+    <div class="tabla-wrap">
+      <table class="tabla">
+        <thead><tr><th>Nombre</th><th>Nacimiento</th><th>Sexo</th><th>Teléfono</th><th>Correo</th><th id="thAcciones"></th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="paginacion">
+      <button class="btn sec chico" id="btnAnt">‹ Anterior</button>
+      <span id="infoPagina"></span>
+      <button class="btn sec chico" id="btnSig">Siguiente ›</button>
+    </div>
+  </main>
+
+                                                          <!--   3.-Aviso flotante (éxito / error).  -->
+  <div id="aviso" class="aviso"></div>
+
+
+
+
+
+
+                                                                    <!-- =============== -->
+                                                                    <!--  |  SCRIPTS  |  -->
+                                                                    <!-- =============== -->
+                                                <!--  1.- Orden: api.js → layout.js → script de la pantalla.  -->
+  <script src="../js/api.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/pacientes.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+
+                                                             <!-- ============================= -->
+                                                             <!--  |  LOGIN — SALUD TOTAL  |  -->
+                                                             <!-- ============================= -->
+
+                          <!--  1.- Pantalla de inicio de sesión. La lógica está en js/auth.js y la conexión con la API en js/api.js.  -->
+
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salud Total | Iniciar sesión</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="center">
+
+  <div class="login-container">
+    <div class="login-card">
+
+
+                                                                 <!-- ==================== -->
+                                                                 <!--  |  ENCABEZADO  |  -->
+                                                                 <!-- ==================== -->
+                                               <!--  -2.- Logo con cruz médica, nombre del sistema y subtítulo.  -->
+      <div class="login-header">
+        <div class="logo">
+          <div class="logo-cross"></div>
+        </div>
+        <h1>Salud Total</h1>
+        <p>Sistema de Clínicas</p>
+      </div>
+
+
+                                                                 <!-- ==================== -->
+                                                                 <!--  |  FORMULARIO  |  -->
+                                                                 <!-- ==================== -->
+                                     <!--  1.- novalidate: la validación la hace auth.js para mostrar mensajes propios.  -->
+                                          <!-- 2.- Cada campo tiene su span .error-message donde aparece el error.  -->
+                                  <!--  3.- El botón Entrar trae un loader de 3 barras que se ve mientras espera la respuesta.  -->
+
+
+      <form class="login-form" id="loginForm" novalidate>
+
+        <div class="form-group">
+          <label for="email" class="form-label">Correo</label>
+          <div class="input-wrapper">
+            <input type="email" id="email" name="email" placeholder="usuario@saludtotal.com" required autocomplete="email">
+          </div>
+          <span class="error-message" id="emailError"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="password" class="form-label">Contraseña</label>
+          <div class="input-wrapper password-wrapper">
+            <input type="password" id="password" name="password" placeholder="••••••••" required autocomplete="current-password">
+            <button type="button" class="password-toggle" id="passwordToggle" aria-label="Mostrar u ocultar contraseña">VER</button>
+          </div>
+          <span class="error-message" id="passwordError"></span>
+        </div>
+
+        <div class="form-options">
+          <label class="checkbox-label">
+            <input type="checkbox" id="remember" name="remember">
+            <span class="checkbox-box"></span>
+            <span>Recordarme</span>
+          </label>
+          <a href="#" class="forgot-link">¿Olvidaste tu contraseña?</a>
+        </div>
+
+        <button type="submit" class="login-btn" id="loginBtn">
+          <span class="btn-text">Entrar</span>
+          <span class="btn-loader">
+            <span class="loader-bar"></span>
+            <span class="loader-bar"></span>
+            <span class="loader-bar"></span>
+          </span>
+        </button>
+
+
+                                     <!--  1.- Error general del servidor (credenciales inválidas, sin conexión, etc.).  -->
+        <p id="msg" class="server-error"></p>
+      </form>
+
+
+                                                                    <!-- =============== -->
+                                                                    <!--  |  ÉXITO  |  -->
+                                                                    <!-- =============== -->
+                                 <!--  1.- Se muestra con la palomita cuando el login es correcto, antes de ir al dashboard.  -->
+      <div class="success-message" id="successMessage">
+        <div class="success-icon">✓</div>
+        <h3>Acceso correcto</h3>
+        <p>Redirigiendo...</p>
+      </div>
+
+      <div class="login-footer">Acceso exclusivo para personal autorizado</div>
+    </div>
+  </div>
+
+
+                                                                   <!-- ================= -->
+                                                                   <!--  |  SCRIPTS  |  -->
+                                                                   <!-- ================= -->
+                                              <!-- 1.- api.js va primero porque auth.js usa su función api().  -->
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

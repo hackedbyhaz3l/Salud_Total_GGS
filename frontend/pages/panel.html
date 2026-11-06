@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+
+                                                              <!-- =========================== -->
+                                                              <!--  |  PANEL — SALUD TOTAL  |  -->
+                                                              <!-- =========================== -->
+
+             <!--  1.- Indicadores para Director y Administrador: hoy, el mes, ingresos, médicos e inventario. La lógica está en js/panel.js.  -->
+
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salud Total | Panel</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/modulos.css">
+</head>
+<body>
+
+
+                                                                     <!-- ============ -->
+                                                                     <!--  |  MENÚ  |  -->
+                                                                     <!-- ============ -->
+                                                  <!--  1.- Lo dibuja layout.js según el rol del usuario.  -->
+  <nav id="nav"></nav>
+
+
+                                                                   <!-- ================= -->
+                                                                   <!--  |  CONTENIDO  |  -->
+                                                                   <!-- ================= -->
+  <main>
+    <div class="titulo-modulo">
+      <h2>Panel</h2>
+      <div class="toolbar sin-margen">
+        <div class="campo"><label for="filtroSucursal">Sucursal</label><select id="filtroSucursal"></select></div>
+        <button class="btn sec" id="btnActualizar">Actualizar</button>
+      </div>
+    </div>
+
+                                                    <!--  1.- Indicadores de hoy y del mes (tarjetas).  -->
+    <p class="subtitulo">Hoy · <span id="fechaHoy"></span></p>
+    <div class="kpis" id="kpisHoy"></div>
+
+    <p class="subtitulo">Este mes</p>
+    <div class="kpis" id="kpisMes"></div>
+
+                                                   <!--  2.- Gráfica de ingresos de los últimos 30 días.  -->
+    <p class="subtitulo">Ingresos · últimos 30 días</p>
+    <div class="grafica">
+      <div class="barras" id="barras" role="img" aria-label="Ingresos por día de los últimos 30 días"></div>
+      <div class="eje-x" id="ejeX"></div>
+      <details class="ver-tabla">
+        <summary>Ver como tabla</summary>
+        <div class="tabla-wrap"><table class="tabla"><thead><tr><th>Día</th><th>Ingresos</th></tr></thead><tbody id="tbDias"></tbody></table></div>
+      </details>
+    </div>
+
+                                                   <!--  3.- Comparativos del mes (barras horizontales).  -->
+    <div class="grid-2">
+      <section><p class="subtitulo">Ingresos por sucursal</p><div id="porSucursal"></div></section>
+      <section><p class="subtitulo">Formas de pago</p><div id="formasPago"></div></section>
+      <section><p class="subtitulo">Consultas por especialidad</p><div id="especialidades"></div></section>
+    </div>
+
+                                                    <!--  4.- Médicos del mes con su comisión estimada.  -->
+    <p class="subtitulo">Médicos del mes</p>
+    <div class="tabla-wrap">
+      <table class="tabla">
+        <thead><tr><th>Médico</th><th>Especialidad</th><th>Consultas</th><th>Ingresos</th><th>Comisión</th></tr></thead>
+        <tbody id="tbMedicos"></tbody>
+      </table>
+    </div>
+
+                                                   <!--  5.- Inventario: stock bajo y lotes por caducar.  -->
+    <div class="grid-2">
+      <section>
+        <p class="subtitulo">Stock bajo</p>
+        <div class="tabla-wrap"><table class="tabla"><thead><tr><th>Insumo</th><th>Sucursal</th><th>Existencia</th><th>Mínimo</th></tr></thead><tbody id="tbStock"></tbody></table></div>
+      </section>
+      <section>
+        <p class="subtitulo">Caducan en 30 días</p>
+        <div class="tabla-wrap"><table class="tabla"><thead><tr><th>Insumo</th><th>Sucursal</th><th>Cantidad</th><th>Caduca</th></tr></thead><tbody id="tbCaducan"></tbody></table></div>
+      </section>
+    </div>
+  </main>
+
+                                      <!--  6.- Globo con el valor de la barra (al pasar el mouse) y aviso flotante.  -->
+  <div id="tip" class="tip" hidden></div>
+  <div id="aviso" class="aviso"></div>
+
+
+                                                                    <!-- =============== -->
+                                                                    <!--  |  SCRIPTS  |  -->
+                                                                    <!-- =============== -->
+                                               <!--  1.- Orden: api.js → layout.js → script de la pantalla.  -->
+  <script src="../js/api.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/panel.js"></script>
+</body>
+</html>

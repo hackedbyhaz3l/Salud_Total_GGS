@@ -1,0 +1,567 @@
+                                                             /* =============================== */
+                                                             /*  |  ESTILOS — SALUD TOTAL  |  */
+                                                             /* =============================== */
+
+
+                      /*  Estilo minimalista: blanco y negro, bordes gruesos y sombras sólidas. Un solo archivo para login y dashboard.  */
+                                                   /*  Uso: <link rel="stylesheet" href="css/styles.css">  */
+
+
+                                                                   /* =================== */
+                                                                   /*  |  VARIABLES  |  */
+                                                                   /* =================== */
+
+                                      /*  1.- Colores y sombra del tema. Si cambias uno aquí, cambia en todo el sistema.  */
+
+:root {
+  --bg: #f5f5f5;
+  --card: #ffffff;
+  --ink: #000000;
+  --ink-hover: #333333;
+  --muted: #666666;
+  --placeholder: #999999;
+  --err: #dc3545;
+  --shadow: 8px 8px 0 var(--ink);
+}
+
+                                                                     /* =============== */
+                                                                     /*  |  RESET  |  */
+                                                                     /* =============== */
+
+                                              /*  1.- Quita márgenes del navegador y define fuente y fondo base.  */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  line-height: 1.4;
+}
+
+                                                                   /* ==================== */
+                                                                   /*  |  UTILIDADES  |  */
+                                                                   /* ==================== */
+
+                                              /*  1.- Clases reutilizables, como .center para centrar el login.  */
+
+.center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+                                                                /* ========================== */
+                                                                /*  |  TARJETA DE LOGIN  |  */
+                                                                /* ========================== */
+
+                                     /*  1.- Recuadro blanco con borde negro grueso y sombra sólida (estilo brutalista).  */
+
+.login-container {
+  width: 100%;
+  max-width: 400px;
+}
+
+.login-card {
+  background: var(--card);
+  border: 3px solid var(--ink);
+  padding: 40px;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 10px 10px 0 var(--ink);
+}
+
+                                                                   /* ==================== */
+                                                                   /*  |  ENCABEZADO  |  */
+                                                                   /* ==================== */
+
+                                                 /*  1.- Logo con cruz médica, título y subtítulo del login.  */
+
+.login-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.logo {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+                                                           /* Cuadro negro con cruz médica blanca */
+.logo-cross {
+  width: 48px;
+  height: 48px;
+  background: var(--ink);
+  position: relative;
+}
+
+.logo-cross::before,
+.logo-cross::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--card);
+}
+
+.logo-cross::before {
+  width: 26px;
+  height: 8px;
+}
+
+.logo-cross::after {
+  width: 8px;
+  height: 26px;
+}
+
+.login-header h1 {
+  font-size: 1.75rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.login-header p {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+                                                                     /* ================ */
+                                                                     /*  |  CAMPOS  |  */
+                                                                     /* ================ */
+
+                                              /*  1.- Etiquetas e inputs; al enfocarse se "levantan" con sombra.  */
+
+.form-group {
+  margin-bottom: 24px;
+}
+
+.form-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.input-wrapper {
+  position: relative;
+  border: 2px solid var(--ink);
+  background: var(--card);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.input-wrapper:focus-within {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.input-wrapper input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 12px 16px;
+  font-size: 16px;
+  font-weight: 500;
+  font-family: inherit;
+  color: var(--ink);
+}
+
+.input-wrapper input::placeholder {
+  color: var(--placeholder);
+}
+
+                                                              /* ============================= */
+                                                              /*  |  BOTÓN VER / OCULTAR  |  */
+                                                              /* ============================= */
+
+                                                      /* 1.- Botón negro pegado al campo de contraseña.  */
+
+.password-wrapper input {
+  padding-right: 72px;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0 14px;
+  border: none;
+  background: var(--ink);
+  color: var(--card);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+}
+
+.password-toggle:hover {
+  background: var(--ink-hover);
+}
+
+                                                              /* ============================= */
+                                                              /*  |  RECORDARME / OLVIDÉ  |  */
+                                                              /* ============================= */
+
+                                               /*  1.- Checkbox personalizado y enlace de contraseña olvidada.  */
+
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox-label input {
+  display: none;
+}
+
+.checkbox-box {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--ink);
+  background: var(--card);
+  position: relative;
+}
+
+.checkbox-box::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--card);
+  font-size: 10px;
+  font-weight: 900;
+  opacity: 0;
+}
+
+.checkbox-label input:checked + .checkbox-box {
+  background: var(--ink);
+}
+
+.checkbox-label input:checked + .checkbox-box::after {
+  opacity: 1;
+}
+
+.forgot-link {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  border-bottom: 2px solid transparent;
+}
+
+.forgot-link:hover {
+  border-bottom-color: var(--ink);
+}
+
+                                                                  /* ====================== */
+                                                                  /*  |  BOTÓN ENTRAR  |  */
+                                                                  /* ====================== */
+
+                                  /*  1.- Botón principal con efecto al pasar el mouse y loader de 3 barras mientras carga.  */
+
+.login-btn {
+  width: 100%;
+  position: relative;
+  padding: 16px;
+  background: var(--ink);
+  color: var(--card);
+  border: 2px solid var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.login-btn:hover {
+  background: var(--ink-hover);
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.login-btn:active {
+  transform: translate(0, 0);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.login-btn:disabled {
+  cursor: wait;
+}
+
+                                                                    /* Loader de 3 barras */
+.btn-loader {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  gap: 3px;
+  opacity: 0;
+}
+
+.loader-bar {
+  width: 3px;
+  height: 16px;
+  background: var(--card);
+  animation: loaderPulse 1s ease-in-out infinite;
+}
+
+.loader-bar:nth-child(2) { animation-delay: 0.2s; }
+.loader-bar:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes loaderPulse {
+  0%, 80%, 100% { transform: scaleY(0.5); opacity: 0.5; }
+  40%           { transform: scaleY(1);   opacity: 1; }
+}
+
+.login-btn.loading .btn-text   { opacity: 0; }
+.login-btn.loading .btn-loader { opacity: 1; }
+
+                                                                    /* ================= */
+                                                                    /*  |  ERRORES  |  */
+                                                                    /* ================= */
+
+                                    /*  1.- Mensajes en rojo, borde rojo y animación de "sacudida" en el campo con error.  */
+
+.error-message {
+  display: block;
+  min-height: 14px;
+  margin-top: 6px;
+  color: var(--err);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.form-group.error .input-wrapper {
+  border-color: var(--err);
+  animation: shake 0.3s ease-in-out;
+}
+
+.server-error {
+  margin-top: 16px;
+  text-align: center;
+  color: var(--err);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  min-height: 1em;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25%      { transform: translateX(-4px); }
+  75%      { transform: translateX(4px); }
+}
+
+                                                                /* ========================== */
+                                                                /*  |  MENSAJE DE ÉXITO  |  */
+                                                                /* ========================== */
+
+                                                   /* 1.- Palomita animada que aparece al iniciar sesión.  */
+
+.success-message {
+  display: none;
+  text-align: center;
+  padding: 32px 20px;
+}
+
+.success-message.show {
+  display: block;
+}
+
+.success-icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ink);
+  color: var(--card);
+  font-size: 20px;
+  font-weight: 900;
+  animation: successPop 0.5s ease-out;
+}
+
+@keyframes successPop {
+  0%   { transform: scale(0); }
+  50%  { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.success-message h3 {
+  font-size: 1.25rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.success-message p {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+                                                                      /* ============= */
+                                                                      /*  |  PIE  |  */
+                                                                      /* ============= */
+
+                                                 /* 1.- Leyenda de acceso exclusivo al final de la tarjeta.  */
+
+.login-footer {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 2px solid var(--ink);
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+                                                                   /* =================== */
+                                                                   /*  |  DASHBOARD  |  */
+                                                                   /* =================== */
+
+                                              /* 1.- Barra superior, botón Salir, contenido y etiqueta de rol.  */
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 32px;
+  background: var(--card);
+  border-bottom: 3px solid var(--ink);
+}
+
+.logo-text {
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+nav button {
+  padding: 8px 16px;
+  background: var(--card);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  font-family: inherit;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+nav button:hover {
+  background: var(--ink);
+  color: var(--card);
+  box-shadow: 3px 3px 0 var(--ink);
+  transform: translate(-1px, -1px);
+}
+
+main {
+  padding: 32px;
+}
+
+main h2 {
+  font-weight: 900;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+                                                                     /* Etiqueta de rol */
+.rol-tag {
+  display: inline-block;
+  margin-top: -12px;
+  margin-bottom: 24px;
+  padding: 4px 10px;
+  border: 2px solid var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+                                                                   /* ==================== */
+                                                                   /*  |  RESPONSIVE  |  */
+                                                                   /* ==================== */
+
+                                                  /*1.- Ajustes para pantallas de celular (480px o menos).  */
+
+@media (max-width: 480px) {
+  .login-card {
+    padding: 28px;
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+
+  .login-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .form-options {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  nav,
+  main {
+    padding: 16px;
+  }
+}
+
+                                                                 /* ======================= */
+                                                                 /*  |  ACCESIBILIDAD  |  */
+                                                                 /* ======================= */
+
+                                  /*1.- Contorno visible al navegar con teclado y menos animaciones si el usuario lo pide.  */
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

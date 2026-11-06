@@ -1,0 +1,703 @@
+                                                         /* ======================================== */
+                                                         /*  |  ESTILOS DE MÓDULOS — SALUD TOTAL  |  */
+                                                         /* ======================================== */
+
+                       /*  1.- Estilos de las pantallas internas (menú, tarjetas, tablas y formularios). Usa las variables de styles.css.  */
+                                    /*  2.- Uso: <link rel="stylesheet" href="../css/modulos.css">  (después de styles.css)  */
+
+
+                                                                  /* ===================== */
+                                                                  /*  |  MENÚ SUPERIOR  |  */
+                                                                  /* ===================== */
+
+                                /*  1.- Enlaces a cada módulo; el activo va en negro. Solo aparecen los que el rol puede usar.  */
+
+nav {
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.nav-links {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  padding: 8px 14px;
+  border: 2px solid transparent;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.nav-links a:hover  { border-color: var(--ink); }
+.nav-links a.activo { background: var(--ink); color: var(--card); }
+
+.nav-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.nav-user .rol { color: var(--muted); }
+
+
+                                                                /* ========================= */
+                                                                /*  |  TÍTULO DEL MÓDULO  |  */
+                                                                /* ========================= */
+
+
+.titulo-modulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.titulo-modulo h2 { margin: 0; }
+
+
+                                                               /* =========================== */
+                                                               /*  |  TARJETAS DEL INICIO  |  */
+                                                               /* =========================== */
+
+                                 /*  1.- Una tarjeta por módulo. .off = todavía no disponible para ese rol o en construcción.  */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card-mod {
+  display: block;
+  padding: 24px;
+  background: var(--card);
+  border: 3px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card-mod:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--ink); }
+
+.card-mod h3 {
+  font-weight: 900;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.card-mod p { color: var(--muted); font-size: 14px; }
+
+.card-mod.off {
+  opacity: 0.45;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.card-mod.off:hover { transform: none; }
+
+
+                                                                     /* =============== */
+                                                                     /*  |  BOTONES  |  */
+                                                                     /* =============== */
+
+                               /*  1.- .btn = principal (negro). .sec = secundario (blanco). .peligro = acciones como cancelar.  */
+
+.btn {
+  padding: 10px 16px;
+  border: 2px solid var(--ink);
+  background: var(--ink);
+  color: var(--card);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn:hover    { transform: translate(-2px, -2px); box-shadow: 3px 3px 0 var(--ink); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
+.btn.sec      { background: var(--card); color: var(--ink); }
+.btn.peligro  { background: var(--card); color: var(--err); border-color: var(--err); }
+.btn.chico    { padding: 6px 10px; font-size: 11px; }
+
+
+                                                          /* ====================================== */
+                                                          /*  |  BARRA DE FILTROS Y FORMULARIOS  |  */
+                                                          /* ====================================== */
+
+
+.toolbar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  margin-bottom: 20px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.campo input,
+.campo select {
+  padding: 10px 12px;
+  border: 2px solid var(--ink);
+  background: var(--card);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.campo input:focus,
+.campo select:focus { box-shadow: 3px 3px 0 var(--ink); }
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.acciones { display: flex; gap: 10px; flex-wrap: wrap; }
+
+
+                                                               /* =========================== */
+                                                               /*  |  PANEL DE FORMULARIO  |  */
+                                                               /* =========================== */
+
+                                               /*  1.- Se abre al dar "Nuevo" o "Editar"; .abierto lo muestra.  */
+
+.panel {
+  display: none;
+  padding: 24px;
+  margin-bottom: 24px;
+  background: var(--card);
+  border: 3px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.panel.abierto { display: block; }
+
+.panel h3 {
+  font-weight: 900;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+
+                                                                      /* ============== */
+                                                                      /*  |  TABLAS  |  */
+                                                                      /* ============== */
+
+
+.tabla-wrap {
+  overflow-x: auto;
+  background: var(--card);
+  border: 3px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.tabla th {
+  padding: 12px;
+  background: var(--ink);
+  color: var(--card);
+  text-align: left;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.tabla td {
+  padding: 12px;
+  border-top: 2px solid var(--ink);
+  vertical-align: middle;
+}
+
+.tabla tr:hover td { background: var(--bg); }
+
+.vacio {
+  padding: 28px;
+  text-align: center;
+  color: var(--muted);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+
+                                                              /* ============================== */
+                                                              /*  |  PAGINACIÓN Y ETIQUETAS  |  */
+                                                              /* ============================== */
+
+
+.paginacion {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 2px solid var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.badge.cancelada  { border-color: var(--err); color: var(--err); }
+.badge.atendida   { background: var(--ink); color: var(--card); }
+.badge.no_asistio { border-style: dashed; color: var(--muted); }
+
+
+                                                                      /* ============== */
+                                                                      /*  |  AVISOS  |  */
+                                                                      /* ============== */
+
+                                 /*  2.- Mensaje flotante abajo a la derecha (éxito o error). Se quita solo a los 3 segundos.  */
+
+.aviso {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 10;
+  display: none;
+  max-width: 360px;
+  padding: 14px 18px;
+  background: var(--card);
+  border: 3px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  font-weight: 700;
+}
+
+.aviso.show  { display: block; }
+.aviso.error { border-color: var(--err); color: var(--err); box-shadow: 6px 6px 0 var(--err); }
+
+
+
+                                                              /* ============================== */
+                                                              /*  |  CONSULTAS Y EXPEDIENTE  |  */
+                                                              /* ============================== */
+
+                                           /*  - Áreas de texto, subtítulos de sección y tarjetas del expediente.  */
+
+                     /*  - [hidden] siempre oculta, aunque la clase tenga display: flex (ej. el campo de paciente al atender una cita).  */
+
+[hidden] { display: none !important; }
+
+.campo textarea {
+  padding: 10px 12px;
+  border: 2px solid var(--ink);
+  background: var(--card);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  resize: vertical;
+  outline: none;
+}
+
+.campo textarea:focus { box-shadow: 3px 3px 0 var(--ink); }
+
+.form-grid.ancho { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+
+.subtitulo {
+  margin: 36px 0 16px;
+  font-weight: 900;
+  text-transform: uppercase;
+  border-bottom: 3px solid var(--ink);
+  padding-bottom: 6px;
+}
+
+.exp-item {
+  margin-bottom: 16px;
+  padding: 18px 20px;
+  background: var(--card);
+  border: 3px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.exp-item header {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--ink);
+  text-transform: uppercase;
+  font-size: 13px;
+}
+
+.exp-item header span { color: var(--muted); font-weight: 700; }
+.exp-item p { margin: 6px 0; font-size: 14px; line-height: 1.5; white-space: pre-wrap; }
+
+.exp-item .receta {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 2px dashed var(--ink);
+}
+
+
+                                                                      /* ============== */
+                                                                      /*  |  COBROS  |  */
+                                                                      /* ============== */
+
+
+                                   /*  1.- .linea → una fila de servicio o de pago (select, número, subtotal y botón ✕).  */
+
+                                /*  2.- .totales / .dato → cajas con Total, Falta por pagar, Cambio y el resumen del corte.  */
+
+                                        /*  3.- .err → texto en rojo (no cuadra el pago o falta dinero en el corte).  */
+
+.linea {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 90px 110px auto;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.linea select,
+.linea input {
+  padding: 10px 12px;
+  border: 2px solid var(--ink);
+  background: var(--card);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  min-width: 0;
+}
+
+.linea select:focus,
+.linea input:focus { box-shadow: 3px 3px 0 var(--ink); }
+
+.linea .l-subtotal { text-align: right; }
+
+.totales {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-end;
+  margin: 24px 0;
+}
+
+.dato {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 150px;
+  padding: 10px 14px;
+  border: 2px solid var(--ink);
+  background: var(--card);
+}
+
+.dato span {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+
+.dato b { font-size: 18px; }
+.dato.fuerte { background: var(--ink); color: var(--card); }
+.dato.fuerte span { color: var(--card); }
+
+.err, .dato b.err { color: var(--err); }
+
+#secCorte { margin-top: 36px; }
+
+@media (max-width: 700px) {
+  .linea { grid-template-columns: minmax(0, 1fr) 70px; }
+  .linea .l-subtotal { text-align: left; }
+}
+
+
+
+                                                                      /* ============= */
+                                                                      /*  |  PANEL  |  */
+                                                                      /* ============= */
+
+
+                                           /*  1.- .kpis / .kpi → tarjetas de indicadores (.alerta = borde rojo).  */
+
+                             /*  2.- .grafica → barras verticales de ingresos con líneas guía (.guia) y fechas abajo (.eje-x).  */
+
+                                /*  3.- .hbar → barras horizontales con nombre y valor escrito.   .tip → globo con el valor.  */
+
+.toolbar.sin-margen { margin-bottom: 0; }
+.muted { color: var(--muted); font-size: 12px; }
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+  background: var(--card);
+  border: 3px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.kpi span {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+
+.kpi b { font-size: 28px; font-weight: 900; line-height: 1.1; }
+.kpi small { font-size: 12px; color: var(--muted); font-weight: 600; }
+.kpi.alerta { border-color: var(--err); box-shadow: 5px 5px 0 var(--err); }
+
+.grafica {
+  padding: 20px 20px 12px 64px;
+  background: var(--card);
+  border: 3px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.barras { position: relative; height: 220px; }
+
+.guia {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed #c8c8c8;
+}
+
+.guia span {
+  position: absolute;
+  right: calc(100% + 8px);
+  top: -8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.guia:last-child { border-top: 2px solid var(--ink); }
+
+.cols {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.col {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  outline: none;
+  cursor: default;
+}
+
+.barra { width: 100%; background: var(--ink); border-radius: 2px 2px 0 0; }
+.col:hover .barra,
+.col:focus .barra { background: var(--muted); }
+
+.eje-x { display: flex; gap: 2px; margin-top: 6px; }
+.eje-x span { flex: 1; font-size: 11px; font-weight: 700; color: var(--muted); white-space: nowrap; overflow: visible; }
+
+.ver-tabla { margin-top: 12px; font-size: 13px; }
+.ver-tabla summary { cursor: pointer; font-weight: 700; text-transform: uppercase; font-size: 12px; }
+.ver-tabla .tabla-wrap { margin-top: 10px; max-height: 260px; overflow-y: auto; }
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 0 32px;
+}
+
+.hbar {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.hbar-nombre { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hbar-pista { height: 18px; border: 2px solid var(--ink); background: var(--card); }
+.hbar-barra { height: 100%; background: var(--ink); }
+
+.tip {
+  position: absolute;
+  z-index: 20;
+  padding: 6px 10px;
+  background: var(--ink);
+  color: var(--card);
+  font-size: 12px;
+  font-weight: 700;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+  .grafica { padding-left: 56px; }
+  .hbar { grid-template-columns: 90px minmax(0, 1fr) auto; }
+  .grid-2 { grid-template-columns: minmax(0, 1fr); }
+}
+
+
+
+                                                                    /* ================== */
+                                                                    /*  |  INVENTARIO  |  */
+                                                                    /* ================== */
+
+
+                                     /*  1.- .check → casilla "Solo stock bajo".   .nowrap → botones en una sola línea.  */
+
+                                  /*  2.- .lotes / .lote → tarjetitas de cada lote (.alerta = caduca en 30 días o menos).  */
+
+                                       /*  3.- Badges: ok, bajo (rojo), agotado (relleno rojo) y tipos de movimiento.  */
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.check input { width: 16px; height: 16px; accent-color: var(--ink); }
+
+.nowrap { white-space: nowrap; }
+.nowrap .btn + .btn { margin-left: 6px; }
+
+.tabla tr.detalle td { background: var(--bg); }
+
+.lotes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.lote {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  background: var(--card);
+  border: 2px solid var(--ink);
+}
+
+.lote span  { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+.lote b     { font-size: 20px; }
+.lote small { font-size: 12px; }
+.lote.alerta { border-color: var(--err); }
+.lote.alerta small { color: var(--err); font-weight: 700; }
+
+.badge.ok           { color: var(--muted); }
+.badge.bajo         { border-color: var(--err); color: var(--err); }
+.badge.agotado      { background: var(--err); border-color: var(--err); color: var(--card); }
+.badge.mov-entrada  { background: var(--ink); color: var(--card); }
+.badge.mov-salida   { border-style: dashed; }
+
+
+
+                                                              /* ============================= */
+                                                              /*  |  BUSCADOR DE PACIENTES  |  */
+                                                              /* ============================= */
+
+
+                        /*  1.- .sugerencias → lista que sale debajo del input al escribir (la crea buscadorPacientes en layout.js).  */
+
+                                             /*  2.- .sug.activa → la opción marcada con el teclado o el mouse.  */
+
+.con-sugerencias { position: relative; }
+
+.sugerencias {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  min-width: 280px;
+  z-index: 30;
+  margin-top: 4px;
+  max-height: 280px;
+  overflow-y: auto;
+  background: var(--card);
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.sug {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  font-size: 14px;
+  cursor: pointer;
+  border-bottom: 1px solid #e2e2e2;
+}
+
+.sug:last-child { border-bottom: none; }
+.sug span { color: var(--muted); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.sug:hover,
+.sug.activa { background: var(--ink); color: var(--card); }
+.sug:hover span,
+.sug.activa span { color: var(--card); }
+
+.sug-vacio { padding: 10px 12px; font-size: 13px; color: var(--muted); }
+
+.exp-item .receta .btn { margin-top: 8px; }
+
+.tabla td.tachada { text-decoration: line-through; opacity: 0.6; }
+
+
+                                                                    /* ================== */
+                                                                    /*  |  RESPONSIVE  |  */
+                                                                    /* ================== */
+
+
+@media (max-width: 700px) {
+  .titulo-modulo { flex-direction: column; align-items: flex-start; }
+  .toolbar .campo { width: 100%; }
+}

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+
+                                                             <!-- ============================ -->
+                                                             <!--  |  COBROS — SALUD TOTAL  |  -->
+                                                             <!-- ============================ -->
+
+                 <!--  1.- Cobrar consultas y servicios, ver los cobros del día y hacer el corte de caja. La lógica está en js/cobros.js.  -->
+
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salud Total | Cobros</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/modulos.css">
+</head>
+<body>
+
+
+                                                                     <!-- ============ -->
+                                                                     <!--  |  MENÚ  |  -->
+                                                                     <!-- ============ -->
+                                                  <!--  1.- Lo dibuja layout.js según el rol del usuario.  -->
+  <nav id="nav"></nav>
+
+
+                                                                   <!-- ================= -->
+                                                                   <!--  |  CONTENIDO  |  -->
+                                                                   <!-- ================= -->
+  <main>
+    <div class="titulo-modulo">
+      <h2>Cobros</h2>
+      <button id="btnSinConsulta" class="btn" hidden>+ Cobro sin consulta</button>
+    </div>
+
+                                            <!--  1.- Formulario de cobro: servicios, formas de pago y cambio.  -->
+    <section id="panelForm" class="panel">
+      <h3 id="tituloForm">Nuevo cobro</h3>
+      <form id="formCobro" novalidate>
+        <div class="form-grid">
+          <div class="campo"><label for="f_paciente">Paciente *</label>
+            <input id="f_paciente" placeholder="Escribe el nombre..." autocomplete="off">
+          </div>
+          <div class="campo"><label for="f_sucursal">Sucursal *</label><select id="f_sucursal"></select></div>
+        </div>
+
+        <p class="subtitulo">Servicios</p>
+        <div id="f_servicios"></div>
+        <button type="button" class="btn sec chico" id="btnAddServicio">+ Servicio</button>
+
+        <p class="subtitulo">Formas de pago</p>
+        <div id="f_pagos"></div>
+        <button type="button" class="btn sec chico" id="btnAddPago">+ Forma de pago</button>
+
+        <div class="totales">
+          <div class="dato fuerte"><span>Total</span><b id="f_total">$0.00</b></div>
+          <div class="dato"><span>Falta por pagar</span><b id="f_restante">$0.00</b></div>
+          <div class="campo"><label for="f_recibido">Efectivo recibido</label><input id="f_recibido" type="number" step="0.01" min="0" placeholder="0.00"></div>
+          <div class="dato"><span>Cambio</span><b id="f_cambio">—</b></div>
+        </div>
+
+        <div class="acciones">
+          <button type="submit" class="btn" id="btnCobrar">Cobrar</button>
+          <button type="button" class="btn sec" id="btnCancelar">Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+                                                           <!--  1.- Filtros (fecha y sucursal).  -->
+    <div class="toolbar">
+      <div class="campo"><label for="filtroFecha">Fecha</label><input id="filtroFecha" type="date"></div>
+      <div class="campo"><label for="filtroSucursal">Sucursal</label><select id="filtroSucursal"></select></div>
+      <button class="btn sec" id="btnHoy">Hoy</button>
+    </div>
+
+                                      <!--  1.- Consultas atendidas que faltan por cobrar (no se ve el diagnóstico).  -->
+    <section id="secPendientes" hidden>
+      <p class="subtitulo">Por cobrar</p>
+      <div class="tabla-wrap">
+        <table class="tabla">
+          <thead><tr><th>Hora</th><th>Paciente</th><th>Médico</th><th>Sucursal</th><th></th></tr></thead>
+          <tbody id="tbPendientes"></tbody>
+        </table>
+      </div>
+    </section>
+
+                                                             <!--  1.- Cobros ya registrados.  -->
+    <p class="subtitulo">Cobros del día · <span id="totalDia">—</span></p>
+    <div class="tabla-wrap">
+      <table class="tabla">
+        <thead><tr><th>Hora</th><th>Paciente</th><th>Sucursal</th><th>Formas de pago</th><th>Total</th><th>Cajero</th></tr></thead>
+        <tbody id="tbCobros"></tbody>
+      </table>
+    </div>
+
+                                      <!--  1.- Corte de caja: lo que llevas cobrado hoy y el efectivo que entregas.  -->
+    <section id="secCorte" class="panel abierto" hidden>
+      <h3>Corte de caja · hoy</h3>
+      <div class="form-grid">
+        <div class="campo"><label for="corteSucursal">Caja de la sucursal</label><select id="corteSucursal"></select></div>
+        <div class="campo"><label for="corteTurno">Turno</label>
+          <select id="corteTurno"><option value="">Sin turno</option><option value="matutino">Matutino</option><option value="vespertino">Vespertino</option><option value="nocturno">Nocturno</option></select>
+        </div>
+        <div class="campo"><label for="corteFisico">Efectivo contado *</label><input id="corteFisico" type="number" step="0.01" min="0" placeholder="0.00"></div>
+      </div>
+      <div class="totales" id="resumen"></div>
+      <div class="acciones"><button class="btn" id="btnCorte">Cerrar corte</button></div>
+    </section>
+
+                                             <!--  1.- Cortes del día con su diferencia (rojo = falta dinero).  -->
+    <p class="subtitulo">Cortes del día</p>
+    <div class="tabla-wrap">
+      <table class="tabla">
+        <thead><tr><th>Sucursal</th><th>Cajero</th><th>Turno</th><th>Sistema</th><th>Contado</th><th>Diferencia</th></tr></thead>
+        <tbody id="tbCortes"></tbody>
+      </table>
+    </div>
+  </main>
+
+                                                         <!--  2.- Aviso flotante (éxito / error).  -->
+  <div id="aviso" class="aviso"></div>
+
+
+                                                                    <!-- =============== -->
+                                                                    <!--  |  SCRIPTS  |  -->
+                                                                    <!-- =============== -->
+                                               <!--  1.- Orden: api.js → layout.js → script de la pantalla.  -->
+  <script src="../js/api.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/cobros.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+
+                                                            <!-- =============================== -->
+                                                            <!--  |  CONSULTAS — SALUD TOTAL  |  -->
+                                                            <!-- =============================== -->
+
+      <!--  1.-Consultas del médico: sus citas del día, registrar consulta (con receta y estudio) y ver expedientes. La lógica está en js/consultas.js.  -->
+
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salud Total | Consultas</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/modulos.css">
+</head>
+<body>
+
+
+                                                                     <!-- ============ -->
+                                                                     <!--  |  MENÚ  |  -->
+                                                                     <!-- ============ -->
+                                                   <!--  1.- Lo dibuja layout.js según el rol del usuario.  -->
+  <nav id="nav"></nav>
+
+
+                                                                   <!-- ================= -->
+                                                                   <!--  |  CONTENIDO  |  -->
+                                                                   <!-- ================= -->
+  <main>
+    <div class="titulo-modulo">
+      <h2>Consultas</h2>
+      <button id="btnSinCita" class="btn">+ Consulta sin cita</button>
+    </div>
+
+                              <!--  1.- Formulario de consulta: signos, diagnóstico, tratamiento y, opcional, receta y estudio.  -->
+    <section id="panelForm" class="panel">
+      <h3 id="tituloForm">Nueva consulta</h3>
+      <form id="formConsulta" novalidate>
+        <div class="form-grid">
+          <div class="campo" id="campoPaciente"><label for="k_paciente">Paciente *</label>
+            <input id="k_paciente" placeholder="Escribe el nombre..." autocomplete="off">
+          </div>
+          <div class="campo"><label for="k_sucursal">Sucursal *</label><select id="k_sucursal"></select></div>
+          <div class="campo"><label for="k_peso">Peso (kg)</label><input id="k_peso" type="number" step="0.1" min="0"></div>
+          <div class="campo"><label for="k_talla">Talla (cm)</label><input id="k_talla" type="number" step="0.1" min="0"></div>
+          <div class="campo"><label for="k_presion">Presión arterial</label><input id="k_presion" maxlength="10" placeholder="120/80"></div>
+        </div>
+        <div class="form-grid ancho">
+          <div class="campo"><label for="k_motivo">Motivo de consulta</label><textarea id="k_motivo" maxlength="2000" rows="2"></textarea></div>
+          <div class="campo"><label for="k_diagnostico">Diagnóstico</label><textarea id="k_diagnostico" maxlength="4000" rows="3"></textarea></div>
+          <div class="campo"><label for="k_tratamiento">Tratamiento</label><textarea id="k_tratamiento" maxlength="4000" rows="3"></textarea></div>
+          <div class="campo"><label for="k_notas">Notas</label><textarea id="k_notas" maxlength="4000" rows="2"></textarea></div>
+          <div class="campo"><label for="k_receta">Receta (opcional)</label><textarea id="k_receta" maxlength="4000" rows="3" placeholder="Medicamento, dosis y duración"></textarea></div>
+        </div>
+        <div class="form-grid">
+          <div class="campo"><label for="k_estudioTipo">Estudio (opcional)</label><input id="k_estudioTipo" maxlength="50" placeholder="Laboratorio, radiografía..."></div>
+          <div class="campo"><label for="k_estudioUrl">Enlace del estudio</label><input id="k_estudioUrl" type="url" placeholder="https://..."></div>
+        </div>
+        <div class="acciones">
+          <button type="submit" class="btn" id="btnGuardar">Guardar consulta</button>
+          <button type="button" class="btn sec" id="btnCancelar">Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+                                 <!--  2.- Mis citas del día: botón Atender para abrir la consulta con los datos de la cita.  -->
+    <h3 class="subtitulo">Mis citas</h3>
+    <div class="toolbar">
+      <div class="campo"><label for="filtroFecha">Fecha</label><input id="filtroFecha" type="date"></div>
+      <button class="btn sec" id="btnHoy">Hoy</button>
+    </div>
+    <div class="tabla-wrap">
+      <table class="tabla">
+        <thead><tr><th>Hora</th><th>Paciente</th><th>Sucursal</th><th>Estado</th><th>Acciones</th></tr></thead>
+        <tbody id="tbodyCitas"></tbody>
+      </table>
+    </div>
+
+                                 <!--  3.- Expediente: historial de consultas de un paciente (solo las del médico, por RLS).  -->
+    <h3 class="subtitulo">Expediente</h3>
+    <div class="toolbar">
+      <div class="campo"><label for="expPaciente">Paciente</label>
+        <input id="expPaciente" placeholder="Escribe el nombre..." autocomplete="off">
+      </div>
+    </div>
+    <div id="expediente"><p class="vacio">Busca un paciente para ver su expediente</p></div>
+  </main>
+
+                                                          <!--  4.- Aviso flotante (éxito / error).  -->
+  <div id="aviso" class="aviso"></div>
+
+
+                                                                    <!-- =============== -->
+                                                                    <!--  |  SCRIPTS  |  -->
+                                                                    <!-- =============== -->
+                                                <!--  1.- Orden: api.js → layout.js → script de la pantalla.  -->
+  <script src="../js/api.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/consultas.js"></script>
+</body>
+</html>

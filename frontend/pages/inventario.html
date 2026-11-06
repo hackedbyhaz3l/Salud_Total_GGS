@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+
+                                                           <!-- ================================ -->
+                                                           <!--  |  INVENTARIO — SALUD TOTAL  |  -->
+                                                           <!-- ================================ -->
+
+                <!--  1.- Existencias por sucursal, lotes con caducidad, entradas, salidas y traspasos. La lógica está en js/inventario.js.  -->
+
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salud Total | Inventario</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/modulos.css">
+</head>
+<body>
+
+
+                                                                     <!-- ============ -->
+                                                                     <!--  |  MENÚ  |  -->
+                                                                     <!-- ============ -->
+                                                  <!--  1.- Lo dibuja layout.js según el rol del usuario.  -->
+  <nav id="nav"></nav>
+
+
+                                                                   <!-- ================= -->
+                                                                   <!--  |  CONTENIDO  |  -->
+                                                                   <!-- ================= -->
+  <main>
+    <div class="titulo-modulo">
+      <h2>Inventario</h2>
+      <div class="acciones">
+        <button id="btnMovimiento" class="btn" hidden>+ Movimiento</button>
+        <button id="btnInsumo" class="btn sec" hidden>+ Insumo</button>
+      </div>
+    </div>
+
+                                              <!--  1.- Formulario de movimiento (Administrador y Recepción).  -->
+    <section id="panelMov" class="panel">
+      <h3>Nuevo movimiento</h3>
+      <form id="formMov" novalidate>
+        <div class="form-grid">
+          <div class="campo"><label for="m_tipo">Tipo *</label>
+            <select id="m_tipo"><option value="entrada">Entrada (llega mercancía)</option><option value="salida">Salida (se usa o se tira)</option><option value="traspaso">Traspaso (entre sucursales)</option></select>
+          </div>
+          <div class="campo"><label for="m_insumo">Insumo *</label><select id="m_insumo"></select></div>
+          <div class="campo"><label for="m_cantidad">Cantidad *</label><input id="m_cantidad" type="number" min="1" step="1"></div>
+          <div class="campo" id="campoOrigen"><label for="m_origen">Sale de *</label><select id="m_origen"></select></div>
+          <div class="campo" id="campoDestino"><label for="m_destino">Llega a *</label><select id="m_destino"></select></div>
+          <div class="campo" id="campoLote"><label for="m_lote">Lote</label><input id="m_lote" maxlength="50" placeholder="Opcional"></div>
+          <div class="campo" id="campoCaducidad"><label for="m_caducidad">Caducidad</label><input id="m_caducidad" type="date"></div>
+        </div>
+        <p class="muted" id="m_ayuda"></p>
+        <div class="acciones">
+          <button type="submit" class="btn" id="btnGuardarMov">Registrar</button>
+          <button type="button" class="btn sec" data-cerrar="panelMov">Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+                                           <!--  2.- Formulario de insumo: crear o editar (solo Administrador).  -->
+    <section id="panelInsumo" class="panel">
+      <h3 id="tituloInsumo">Nuevo insumo</h3>
+      <form id="formInsumo" novalidate>
+        <div class="form-grid">
+          <div class="campo"><label for="i_nombre">Nombre *</label><input id="i_nombre" maxlength="120"></div>
+          <div class="campo"><label for="i_unidad">Unidad</label><input id="i_unidad" maxlength="20" placeholder="caja, pieza, ml..."></div>
+          <div class="campo"><label for="i_minimo">Stock mínimo *</label><input id="i_minimo" type="number" min="0" step="1" value="0"></div>
+        </div>
+        <div class="acciones">
+          <button type="submit" class="btn" id="btnGuardarInsumo">Guardar</button>
+          <button type="button" class="btn sec" data-cerrar="panelInsumo">Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+                                              <!--  1.- Filtros: sucursal, búsqueda y solo lo que está bajo.  -->
+    <div class="toolbar">
+      <div class="campo"><label for="filtroSucursal">Sucursal</label><select id="filtroSucursal"></select></div>
+      <div class="campo"><label for="filtroTexto">Buscar</label><input id="filtroTexto" placeholder="Nombre del insumo"></div>
+      <label class="check"><input type="checkbox" id="filtroBajo"> Solo stock bajo</label>
+    </div>
+
+                                          <!--  1.- Existencias (el botón Lotes abre el detalle de cada insumo).  -->
+    <div class="tabla-wrap">
+      <table class="tabla">
+        <thead><tr><th>Insumo</th><th>Existencia</th><th>Mínimo</th><th>Caduca primero</th><th>Estado</th><th></th></tr></thead>
+        <tbody id="tbInsumos"></tbody>
+      </table>
+    </div>
+
+                                                              <!--  1.- Últimos movimientos.  -->
+    <p class="subtitulo">Últimos movimientos</p>
+    <div class="tabla-wrap">
+      <table class="tabla">
+        <thead><tr><th>Fecha</th><th>Tipo</th><th>Insumo</th><th>Cantidad</th><th>Sucursal</th><th>Usuario</th></tr></thead>
+        <tbody id="tbMovs"></tbody>
+      </table>
+    </div>
+  </main>
+
+                                                         <!--  2.- Aviso flotante (éxito / error).  -->
+  <div id="aviso" class="aviso"></div>
+
+
+                                                                    <!-- =============== -->
+                                                                    <!--  |  SCRIPTS  |  -->
+                                                                    <!-- =============== -->
+                                               <!--  1.- Orden: api.js → layout.js → script de la pantalla.  -->
+  <script src="../js/api.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/inventario.js"></script>
+</body>
+</html>

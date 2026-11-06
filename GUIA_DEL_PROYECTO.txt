@@ -1,0 +1,416 @@
+======================================================================
+                   SALUD TOTAL - GUÍA DEL PROYECTO
+    ¿Qué es cada archivo?, ¿cómo funciona? y documentación de apoyo.
+=======================================================================
+
+
+----------------
+| 1.- QUÉ ES   |
+----------------
+
+Es un sistema web para clínicas: citas, pacientes, consultas, cobros e inventario, dond cada usuario tiene un rol y solo puede hacer lo que su rol le permite.
+
+  Frontend  -> HTML, CSS y JavaScript (lo que ve el usuario).
+
+  Backend   -> Node.js + Express (la API, la lógica).
+
+  Base      -> PostgreSQL 16 (donde se guardan los datos).
+
+  Docker    -> Corre la base de datos, y la API y Nginx en contenedores.
+
+  Nginx     -> La puerta de entrada en producción (HTTPS).
+
+
+
+
+------------------------
+| 2.- ¿CÓMO FUNCIONA?  |
+------------------------
+
+  Navegador (Frontend)
+        |
+        |  Fetch con el token JWT
+        v
+  API Express (Backend)  ---->  PostgreSQL (Base de Datos)
+        |
+        v
+  Responde JSON
+
+Orden en que pasa una petición dentro del backend:
+
+  1.- auth.js      ->  ¿Trae token válido?
+
+  2.- roles.js     ->  ¿Su rol puede usar esta ruta?
+
+  3.- validate.js  ->  ¿Los datos vienen bien?
+
+  4.- ruta         ->  Hace el trabajo y usa rls.js si toca consultas.
+
+  5.- audit.js     ->  Lo apunta en la bitácora.
+
+  6.- errores.js   ->  Si algo falla, responde un error claro.
+
+
+
+
+--------------------------------------
+| 3.- ESTRUCTURA Y QUÉ ES CADA COSA  |
+--------------------------------------
+
+salud_total/
+|
+|-- backend/                                      LA API
+|   |
+|   |-- server.js              Arranca la API: seguridad (helmet,cors, rate limit),  y registra todas.
+|   |                           
+|   |                           
+|   |-- Dockerfile             Las rutas y el manejo de errores, la receta para crear el contenedor de la API.
+|   |                           
+|   |-- .dockerignore          Lo que NO entra al contenedor como (node_modules, .env).
+|   |                           
+|   |-- package.json           Lista de librerías y comandos, como npm start y npm run dev.
+|   |                           
+|   |-- package-lock.json      Versiones exactas de las librerías.
+|   |
+|   |-- .env                   Contraseñas y secretos reales. 
+|   |                  
+|   |-- .env.example           Plantilla del .env, sin secretos.
+|   |
+|   `-- src/
+|       |-- controllers/                    Lógica principal
+|       |
+|       |   |-- authController.js   Login, renovar token y logout.
+|       |
+|       |   `-- citasController.js  Listar, crear, modificar y cancelar citas.
+|       |                           
+|       |
+|       |-- db/                              Base de datos
+|       |
+|       |   |-- pool.js         Conexión a PostgreSQL, reutiliza conexiones y se reconecta sola.
+|       |   |                   
+|       |   `-- rls.js          Le dice a PostgreSQL quién consulta para que el medico solo vea sus consultas.
+|       |                      
+|       |                    
+|       |
+|       |-- middlewares/        Filtros que corren antes/después.
+|       |
+|       |   |-- auth.js         Revisa el token (válido, no vencido, no revocado).                 
+|       |   |-- roles.js        Revisa si el rol tiene permiso (403).
+|       |
+|       |   |-- validate.js     Revisa los datos con Zod (400).
+|       |   |-- audit.js        Guarda en la bitácora lo que se crea, modifica o borra.
+|       |   `-- errores.js      Atrapa cualquier error y responde claro, y la API nunca cae.
+|       |                       
+|       |
+|       |-- routes/             Las URLs de la API (/api/v1/...)
+|       |   |-- auth.js         /auth/login, /refresh, /logout.
+|       |   |-- citas.js        /citas.
+|       |   |-- pacientes.js    /pacientes: listar, buscar, ver, registrar, editar y expediente.
+|       |   |-- medicos.js      /medicos: listar y registrar fichas de médicos.
+|       |   |-- consultas.js    /consultas, estudios, recetas y PDF de la receta (pdfkit).
+|       |   |-- cobros.js       /cobros: cobrar, pendientes, resumen y corte de caja.
+|       |   |-- inventario.js   /inventario: insumos, lotes y movimientos que mueven el stock (FEFO).
+|       |   `-- panel.js        /panel (resumen para el director).
+|       |
+|       `-- validators/         Reglas de qué datos se aceptan
+|       |
+|       |-- auth.js, citas.js, cobros.js,
+|       |-- consultas.js, inventario.js, pacientes.js, medicos.js
+|
+|
+|
+|
+|
+|
+|-- db/                         
+|   |-- schema.sql              Todas las tablas (7 módulos), reglas, RLS y datos iniciales (roles, sucursales, servicios).
+|   |                           
+|   |-- migrations/
+|   |   |-- 001_token_blacklist.sql  Tabla de tokens revocados, (para que el logout sea real).
+|   |   `-- 002_cobros.sql           Cobro único por consulta y función consultas_por_cobrar (sin datos clínicos).
+|   |                              
+|   `-- dev/
+|       `-- 03_dev_seed.sql     SOLO LOCAL: usuario de la API, usuarios de prueba, ficha medica y paciente de prueba.
+|                            
+|
+|
+|
+|
+|-- frontend/                   Lo bonito, lo que el usuario ve.
+|   |-- index.html              Pantalla de login.
+|   |-- pages/dashboard.html    Panel de inicio con una tarjeta por módulo.
+|   |-- pages/pacientes.html    Lista, búsqueda, registro y edición de pacientes.
+|   |-- pages/citas.html        Agenda del día: agendar y cancelar citas.
+|   |-- pages/consultas.html    Médico: sus citas, registrar consulta (receta y estudio) y expediente.
+|   |-- pages/cobros.html       Caja: cobrar consultas, varias formas de pago, cambio y corte de caja.
+|   |-- pages/inventario.html   Existencias por sucursal, lotes con caducidad, entradas, salidas y traspasos.
+|   |-- pages/panel.html        Director/Admin: indicadores de hoy y del mes, gráfica de ingresos, médicos e inventario.
+|   |-- css/styles.css          Diseño con estilo minimalista.
+|   |-- css/modulos.css         Menú, tarjetas, tablas y formularios de las pantallas internas.
+|   `-- js/
+|       |-- api.js              Habla con la API, manda el token y se renueva cada 25 min.
+|       |                      
+|       |-- auth.js             Valida el formulario y hace login.
+|       |
+|       |-- layout.js           Menú por rol, protección de páginas, avisos, escape de texto (anti-XSS) y buscador de pacientes.
+|       |
+|       |-- pacientes.js        Lógica de la pantalla de pacientes.
+|       |
+|       |-- citas.js            Lógica de la pantalla de citas.
+|       |
+|       |-- consultas.js        Lógica de la pantalla de consultas.
+|       |
+|       |-- cobros.js           Lógica de la pantalla de cobros y corte de caja.
+|       |
+|       |-- inventario.js       Lógica de la pantalla de inventario.
+|       |
+|       |-- panel.js            Lógica del panel: tarjetas, gráfica de 30 días y comparativos.
+|       |
+|       `-- dashboard.js        Muestra el saludo y las tarjetas de los módulos del rol.
+|                             
+|
+|
+|
+|
+|
+|-- hardening/                  PROTECCIÓN DEL SERVIDOR
+|   |-- jail.local              Configuración de fail2ban (banea IPs, que abusen).
+|   |                           
+|   |-- filter.d/nginx-4xx.conf Regla para detectar fuzzing.
+|   |
+|   `-- logs/nginx/             Logs que lee fail2ban.
+|
+|-- docker-compose.yml          Producción: base, API y Nginx, con redes separadas y sin puertos expuestos, excepto Nginx.
+|                               
+|                              
+|-- docker-compose.override.yml SOLO LOCAL: Se abre la API en (127.0.0.1:3000) y carga los usuarios de prueba.
+|                               
+|-- nginx.conf                  Nginx: HTTPS, headers de seguridad, limite de peticiones, bloqueo de archivos ocultos.
+|                              
+|                             
+|-- .env                        Contraseña del superusuario de PostgreSQL (POSTGRES_PASSWORD).
+|                               
+|-- .env.example                Plantilla del .env.
+|  
+|-- .gitignore                  Lo que NO se sube a GitHub.
+|
+|-- README.md                   Documentación completa del proyecto.
+|
+`-- GUIA_DEL_PROYECTO.txt       Este archivo.
+
+
+
+
+--------------
+|  4. ROLES  |
+--------------
+
+  Director      ->   Todo, incluidas finanzas y panel.
+
+  Administrador  ->   Operación de sucursales.
+
+  Médico       ->       Solo sus pacientes y consultas.
+
+  Recepción    ->   Agenda, pacientes y cobros (sin diagnósticos).
+
+  Cajero       ->      Cobros y corte de caja.
+
+
+
+
+-------------------------------------
+| 5. SEGURIDAD (QUÉ PROTEGE A QUÉ)  |
+-------------------------------------
+
+  bcrypt           ->       Contraseñas guardadas como hash, nunca en texto plano.
+                      
+  JWT (30 min)     ->     Token de sesión, que se renueva y se revoca al cerrar sesion.
+                   
+
+  Roles           ->       Cada ruta dice qué roles pueden usarla.
+
+  Zod             ->      Rechaza datos mal formados o campos extra.
+
+  RLS (PostgreSQL)     ->  Un médico no puede ver ni tocar consultas de otro medico.
+                      
+
+  Bitácora      ->          Registra logins, logouts y cambios. La API no puede editarla ni borrarla.
+                      
+
+  Helmet        ->         Headers de seguridad (CSP, HSTS).
+ 
+  Rate limit    ->        Login: 5 intentos / 15 min. API: 300 / 15 min.
+
+  Docker        ->         Contenedores sin root, solo lectura y sin puertos expuestos.
+                    
+
+  Nginx + TLS     ->      HTTPS con TLS 1.2/1.3.
+
+  fail2ban       ->        Banea IPs que escanean o abusan.
+
+
+
+
+
+---------------------------------
+|     6. CÓMO LEVANTARLO?       |
+---------------------------------
+
+  1.- Abrir Docker Desktop (que diga "Engine running").
+
+  2.- En la terminal de VS Code:
+
+       cd F:\Salud_Total\salud_total
+
+       docker compose up -d --build db backend
+
+       docker compose ps
+
+  3.- Clic derecho en frontend/index.html -> Open with Live Server.
+
+  4.- Entrar con:  *****************  /  *********************
+
+  5.- Otros usuarios de prueba:
+ 
+      *********************      *********************     *********************     *********************    *********************
+
+  Comandos útiles:
+
+     docker compose logs -f backend   (Ver logs de la API.)
+
+     docker compose down              (Apagar, conserva datos.)
+
+     docker compose down -v           (Apagar y BORRAR la base.)
+
+  Nota: en Windows usa npm.cmd en lugar de npm.
+
+
+                                                      -------------------------------------------------------
+                                                      | 7. DOCUMENTACIÓN OFICIAL DE LO QUE USA EL PROYECTO  |
+                                                      -------------------------------------------------------
+
+
+=============================================================================================================================================
+                                                       ------------
+                                                       | Backend  |
+                                                       ------------
+
+  Node.js                --> https://nodejs.org/docs/latest/api/
+
+  Express 4              --> https://expressjs.com/en/4x/api.html
+
+  Manejo de errores      --> https://expressjs.com/en/guide/error-handling.html
+
+  express-async-errors   --> https://www.npmjs.com/package/express-async-errors
+
+  node-postgres (pg)     --> https://node-postgres.com/
+
+  Pool de conexiones     --> https://node-postgres.com/apis/pool
+
+  Tipos de datos (pg)    --> https://node-postgres.com/features/types
+
+  jsonwebtoken (JWT)     --> https://www.npmjs.com/package/jsonwebtoken
+
+  bcrypt                 --> https://www.npmjs.com/package/bcrypt
+
+  Zod                    --> https://zod.dev/
+
+  Helmet                 --> https://helmetjs.github.io/
+
+  express-rate-limit     --> https://express-rate-limit.mintlify.app/
+
+  cors                   --> https://www.npmjs.com/package/cors
+
+  dotenv                 --> https://www.npmjs.com/package/dotenv
+
+
+=============================================================================================================================================
+
+
+                                                    ---------------------------------
+                                                    | Base de datos (PostgreSQL 16) |
+                                                    ---------------------------------
+
+  Documentación          --> https://www.postgresql.org/docs/16/
+
+  Row Level Security     --> https://www.postgresql.org/docs/16/ddl-rowsecurity.html
+
+  CREATE POLICY          --> https://www.postgresql.org/docs/16/sql-createpolicy.html
+
+  set_config             --> https://www.postgresql.org/docs/16/functions-admin.html
+
+  GRANT                  --> https://www.postgresql.org/docs/16/sql-grant.html
+
+  Códigos de error       --> https://www.postgresql.org/docs/16/errcodes-appendix.html
+
+  Tipos ENUM             --> https://www.postgresql.org/docs/16/datatype-enum.html
+
+  Columnas generadas     --> https://www.postgresql.org/docs/16/ddl-generated-columns.html
+
+  Búsqueda de texto      --> https://www.postgresql.org/docs/16/textsearch.html
+
+
+=============================================================================================================================================
+
+                                                                  ----------
+                                                                  | Docker |
+                                                                  ----------
+                                                                
+
+  Docker Compose         --> https://docs.docker.com/compose/
+
+  Archivo override       --> https://docs.docker.com/compose/how-tos/multiple-compose-files/merge/
+
+  Imagen de PostgreSQL   --> https://hub.docker.com/_/postgres
+
+  .dockerignore          --> https://docs.docker.com/build/concepts/context/#dockerignore-files
+
+  Docker Desktop + WSL 2 --> https://docs.docker.com/desktop/features/wsl/
+
+  Instalar WSL           --> https://learn.microsoft.com/es-mx/windows/wsl/install
+
+=============================================================================================================================================
+
+
+                                                                   ----------------------------
+                                                                   | Nginx, HTTPS y fail2ban  |
+                                                                   ----------------------------
+
+  Nginx                  --> https://nginx.org/en/docs/
+
+  Límite de peticiones   --> https://nginx.org/en/docs/http/ngx_http_limit_req_module.html
+
+  Certbot                --> https://certbot.eff.org/
+
+  fail2ban               --> https://github.com/fail2ban/fail2ban
+
+=============================================================================================================================================
+
+
+                                                                        -----------
+                                                                        |Frontend |
+                                                                        -----------
+
+  Fetch API (MDN)        --> https://developer.mozilla.org/es/docs/Web/API/Fetch_API
+
+  localStorage (MDN)     --> https://developer.mozilla.org/es/docs/Web/API/Window/localStorage
+
+  Live Server            --> https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer
+
+=============================================================================================================================================
+
+                                                                       -------------
+                                                                       | Seguridad |
+                                                                       -------------
+
+  OWASP Top 10           --> https://owasp.org/www-project-top-ten/
+
+  Guardar contraseñas    --> https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+
+  JWT                    --> https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_for_Java_Cheat_Sheet.html
+
+  Docker seguro          --> https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html
+
+=============================================================================================================================================
+
+

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+
+                                                              <!-- =========================== -->
+                                                              <!--  |  CITAS — SALUD TOTAL  |  -->
+                                                              <!-- =========================== -->
+
+                              <!--  1.-Agenda de citas: ver por día y médico, agendar y cancelar. La lógica está en js/citas.js.  -->
+
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salud Total | Citas</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/modulos.css">
+</head>
+<body>
+
+
+                                                                     <!-- ============ -->
+                                                                     <!--  |  MENÚ  |  -->
+                                                                     <!-- ============ -->
+                                                   <!--  1.- Lo dibuja layout.js según el rol del usuario.  -->
+  <nav id="nav"></nav>
+
+
+                                                                   <!-- ================= -->
+                                                                   <!--  |  CONTENIDO  |  -->
+                                                                   <!-- ================= -->
+  <main>
+    <div class="titulo-modulo">
+      <h2>Citas</h2>
+      <button id="btnNueva" class="btn" hidden>+ Nueva cita</button>
+    </div>
+
+                                             <!--  1.- Formulario para agendar (solo Recepción y Administrador).  -->
+    <section id="panelForm" class="panel">
+      <h3>Nueva cita</h3>
+      <form id="formCita" novalidate>
+        <div class="form-grid">
+          <div class="campo"><label for="c_paciente">Paciente *</label>
+            <input id="c_paciente" placeholder="Escribe el nombre..." autocomplete="off">
+          </div>
+          <div class="campo"><label for="c_medico">Médico *</label><select id="c_medico"></select></div>
+          <div class="campo"><label for="c_sucursal">Sucursal *</label><select id="c_sucursal"></select></div>
+          <div class="campo"><label for="c_fecha">Fecha *</label><input id="c_fecha" type="date"></div>
+          <div class="campo"><label for="c_inicio">Hora inicio *</label><input id="c_inicio" type="time" step="900"></div>
+          <div class="campo"><label for="c_fin">Hora fin *</label><input id="c_fin" type="time" step="900"></div>
+        </div>
+        <div class="acciones">
+          <button type="submit" class="btn" id="btnGuardar">Agendar</button>
+          <button type="button" class="btn sec" id="btnCancelar">Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+                                                               <!--  1.- Filtros de la agenda.  -->
+    <div class="toolbar">
+      <div class="campo"><label for="filtroFecha">Fecha</label><input id="filtroFecha" type="date"></div>
+      <div class="campo"><label for="filtroMedico">Médico</label><select id="filtroMedico"><option value="">Todos</option></select></div>
+      <button class="btn sec" id="btnHoy">Hoy</button>
+    </div>
+
+                                                                  <!--  1.- Agenda del día.  -->
+    <div class="tabla-wrap">
+      <table class="tabla">
+        <thead><tr><th>Hora</th><th>Paciente</th><th>Médico</th><th>Sucursal</th><th>Estado</th><th id="thAcciones"></th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </main>
+
+                                                          <!--  2.- Aviso flotante (éxito / error).  -->
+  <div id="aviso" class="aviso"></div>
+
+
+                                                                    <!-- =============== -->
+                                                                    <!--  |  SCRIPTS  |  -->
+                                                                    <!-- =============== -->
+                                                <!--  1.- Orden: api.js → layout.js → script de la pantalla.  -->
+  <script src="../js/api.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/citas.js"></script>
+</body>
+</html>

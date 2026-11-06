@@ -1,0 +1,150 @@
+                        # ==============================================================================================================
+                        # |  SALUD TOTAL — FAIL2BAN (jail.local)  (Banea IPs abusivas a nivel de firewall leyendo los logs de Nginx)  |
+                        # ==============================================================================================================
+
+                                         #  Dónde va: /etc/fail2ban/jail.local  (en el HOST, NO dentro de Docker.....)
+
+
+                                                                        #  Instalación:
+
+                                                               #    1.- sudo apt install fail2ban
+
+                                           #    2.- sudo cp hardening/filter.d/nginx-4xx.conf /etc/fail2ban/filter.d/
+
+                                           #    3.- Cambia /ruta/absoluta/a/salud_total por la ruta real del proyecto
+                                               #        (docker-compose monta ./hardening/logs/nginx en el host)
+
+                                                 #    4.- sudo cp hardening/jail.local /etc/fail2ban/jail.local
+
+                                                            #    5.- sudo systemctl restart fail2ban
+
+
+
+                                                                         #  Verificar:
+
+                                                              #    1.-sudo fail2ban-client status
+
+                                                        #    1.1.-sudo fail2ban-client status nginx-4xx
+
+
+                                                            #  Desbanear una IP o agregarla a la WL:
+
+                                                   #   1.-sudo fail2ban-client set nginx-4xx unbanip 1.2.3.4
+
+
+
+
+
+                                                  # ==========================================================
+
+
+                                                                  # ==========================
+                                                                  # |  VALORES POR DEFECTO  |
+                                                                  # ==========================
+
+[DEFAULT]
+
+                                                               #  bantime  → cuánto dura el baneo
+
+                                                    #  findtime → ventana en la que se cuentan los intentos
+
+                                                      #  maxretry → intentos permitidos dentro de findtime
+
+                                                       #  ignoreip → IPs que nunca se banean (localhost)
+
+                                                                           #EJEMPLOS
+
+bantime  = 1h
+
+findtime = 10m
+
+maxretry = 5
+
+ignoreip = 127.0.0.1/8 ::1
+
+
+                                                  # ==========================================================
+
+
+
+
+
+                                                                  # ==========================
+                                                                  # | 1. RATE LIMIT DE NGINX |
+                                                                  # ==========================
+
+                                             #  Se dispara cuando Nginx aplica limit_req (definido en nginx.conf).
+
+                                          #  IPs que insisten en pasar el límite se banean en el firewall (iptables).
+
+
+                                                                           #EJEMPLOS
+
+[nginx-limit-req]
+
+enabled  = true
+
+filter   = nginx-limit-req
+
+logpath  = /ruta/absoluta/a/salud_total/hardening/logs/nginx/error.log
+
+
+
+                                                  # ==========================================================
+
+
+
+
+
+                                                               # ===============================
+                                                               # | 2. ESCANEO DE RUTAS (BOTS)   |
+                                                               # ===============================
+
+                                                 #  Detecta herramientas como sqlmap, nikto o gobuster buscando
+
+                                                 #  rutas típicas: /admin, /.env, /wp-login, /phpmyadmin, etc.
+
+
+
+                                                                           #EJEMPLOS
+
+[nginx-botsearch]
+
+enabled  = true
+
+filter   = nginx-botsearch
+
+logpath  = /ruta/absoluta/a/salud_total/hardening/logs/nginx/access.log
+
+
+                                                  # ==========================================================
+
+
+
+
+
+                                                                  # ==========================
+                                                                  #  3. FUZZING / ENUMERACIÓN
+                                                                  # ==========================
+                                               #  Muchos errores 4xx en poco tiempo = alguien probando endpoints.
+
+                                                         #  Regla: 20 errores 4xx en 5 minutos = baneo.
+
+                                                      #  Filtro propio: hardening/filter.d/nginx-4xx.conf
+
+
+
+
+[nginx-4xx]
+
+                                                                           #EJEMPLOS
+
+enabled  = true
+
+filter   = nginx-4xx
+
+logpath  = /ruta/absoluta/a/salud_total/hardening/logs/nginx/access.log
+
+maxretry = 20
+
+findtime = 5m

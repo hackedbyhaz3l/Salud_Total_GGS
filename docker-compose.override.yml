@@ -1,0 +1,44 @@
+                                                    # =====================================================
+                                                    # |  DOCKER COMPOSE OVERRIDE — SOLO DESARROLLO LOCAL  |
+                                                    # =====================================================
+
+                       #  Docker lo lee automáticamente junto con docker-compose.yml y le agrega lo necesario para trabajar en tu compu.
+
+                                #  En producción NO se usa: ahí se levanta solo con docker compose -f docker-compose.yml up -d.
+
+
+services:
+
+                                                                     # ===================
+                                                                     # |  BASE DE DATOS  |
+                                                                     # ===================
+
+                           #  - Agrega un tercer script de inicio: usuario de la API, usuarios de prueba, ficha de médico y paciente.
+                                  #  - Corre SOLO la primera vez que se crea la base (para repetirlo: docker compose down -v).
+
+  db:
+    volumes:
+      - ./db/dev/03_dev_seed.sql:/docker-entrypoint-initdb.d/03_dev_seed.sql:ro
+
+
+                                                                          # =========
+                                                                          # |  API  |
+                                                                          # =========
+
+                                     #  - Publica la API en tu compu para que Live Server la alcance: http://127.0.0.1:3000
+                                               #  - 127.0.0.1 → solo tu compu puede entrar; nadie más en tu red.
+
+  backend:
+    ports:
+      - "127.0.0.1:3000:3000"
+
+
+                                                                         # ===========
+                                                                         # |  NGINX  |
+                                                                         # ===========
+
+                    #  - En local NO se levanta: sin certificado HTTPS se cae cada minuto y su log hace que Live Server recargue la página.
+                                       #  - Para levantarlo a propósito: docker compose --profile produccion up -d nginx
+
+  nginx:
+    profiles: ["produccion"]

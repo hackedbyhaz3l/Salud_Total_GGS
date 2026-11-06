@@ -1,0 +1,202 @@
+                                                              # ==================================
+                                                              # |  DOCKER COMPOSE — SALUD TOTAL  |
+                                                              # ==================================
+
+                          #  Define los 3 contenedores del sistema (base de datos, API y Nginx), cómo se conectan y cómo se protegen.
+
+                                   #  Uso: docker compose up -d --build   (en local se suma solo docker-compose.override.yml)
+
+
+services:
+
+                                                             # ===================================
+                                                             # |  BASE DE DATOS (POSTGRESQL 16)  |
+                                                             # ===================================
+
+                                                    #  - Imagen ligera de PostgreSQL 16 sobre Alpine Linux.
+                                   #  - La contraseña del superusuario sale de .env (si falta, Docker no arranca y lo avisa).
+                                     #  - Las contraseñas se guardan con scram-sha-256, el método más seguro de PostgreSQL.
+
+  db:
+    image: postgres:16-alpine
+    container_name: salud_total_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: salud_total
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?falta POSTGRES_PASSWORD en .env}
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256 --auth-local=scram-sha-256"
+
+                                     #  - db_data → volumen donde viven los datos; sobrevive aunque se borre el contenedor.
+         #  - Los .sql de docker-entrypoint-initdb.d corren SOLO la primera vez, en orden: 01 tablas, 02 lista negra, (03 datos de prueba), 04 cobros.
+                                           #  - Montados con :ro (solo lectura): el contenedor no puede modificarlos.
+
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./db/migrations/001_token_blacklist.sql:/docker-entrypoint-initdb.d/02_token_blacklist.sql:ro
+      - ./db/migrations/002_cobros.sql:/docker-entrypoint-initdb.d/04_cobros.sql:ro
+
+                                  #  - SIN "ports:": la base NUNCA se expone a tu compu ni a internet, solo a la red interna.
+
+    networks:
+      - internal
+
+                                     #  - no-new-privileges → ningún proceso puede ganar más permisos de los que ya tiene.
+                                           #  - cap_drop ALL → se le quitan todos los permisos especiales de Linux...
+                                           #  - ...y solo se le regresan los 5 que PostgreSQL necesita para arrancar:
+                                    #  -    cambiar el dueño de su carpeta de datos y pasar de root a su usuario "postgres".
+
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID
+
+                                        #  - Límite de 1 CPU y 512 MB de RAM: si algo falla, no se come toda la máquina.
+                             #  - healthcheck → cada 10 s revisa que la base acepte conexiones; la API espera a que diga "healthy".
+
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d salud_total"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+
+                                                                # =============================
+                                                                # |  API (NODE.JS + EXPRESS)  |
+                                                                # =============================
+
+                                         #  - Se construye con backend/Dockerfile y lee sus variables de backend/.env.
+                                            #  - depends_on → no arranca hasta que la base de datos esté "healthy".
+
+  backend:
+    build: ./backend
+    container_name: salud_total_api
+    restart: unless-stopped
+    env_file: ./backend/.env
+    depends_on:
+      db:
+        condition: service_healthy
+
+                                             #  - internal → habla con la base de datos.   edge → habla con Nginx.
+                              #  - SIN "ports:" en producción: solo Nginx llega a la API. (En local el override publica el 3000.)
+
+    networks:
+      - internal
+      - edge
+
+                    #  - read_only → el sistema de archivos es de solo lectura: si alguien logra entrar, no puede instalar ni guardar nada.
+                                        #  - tmpfs /tmp → única carpeta escribible, en memoria, y se borra al reiniciar.
+                                    #  - Sin permisos especiales de Linux (la API corre con el usuario "app", no como root).
+
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+                                                             #  - Límite de 1 CPU y 256 MB de RAM.
+                                     #  - healthcheck → cada 15 s llama a /api/v1/salud para confirmar que la API responde.
+
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 256M
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/api/v1/salud').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+
+                                                               # ===============================
+                                                               # |  NGINX (PUERTA DE ENTRADA)  |
+                                                               # ===============================
+
+                                            #  - Solo para producción (en local no se levanta: usamos Live Server).
+                          #  - nginx.conf → su configuración.   frontend/ → la página (solo lectura).   certbot/ → certificados HTTPS.
+                                  #  - Los logs se guardan en hardening/logs/nginx para que fail2ban (en el servidor) los lea.
+
+  nginx:
+    image: nginx:alpine
+    container_name: salud_total_nginx
+    restart: unless-stopped
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./frontend:/usr/share/nginx/html:ro
+      - ./certbot/conf:/etc/letsencrypt:ro
+      - ./certbot/www:/var/www/certbot:ro
+      - nginx_cache:/var/cache/nginx
+      - ./hardening/logs/nginx:/var/log/nginx
+
+                                     #  - Es el ÚNICO contenedor con puertos abiertos al exterior: 80 (HTTP) y 443 (HTTPS).
+                                    #  - Solo está en la red edge: puede hablar con la API, pero NUNCA con la base de datos.
+
+    ports:
+      - "80:80"
+      - "443:443"
+    networks:
+      - edge
+    depends_on:
+      - backend
+
+                                                   #  - Sin permisos especiales, salvo los mínimos de Nginx:
+                                                     #  -    NET_BIND_SERVICE → usar los puertos 80 y 443.
+                                    #  -    CHOWN, SETGID, SETUID → preparar su caché y pasar de root a su usuario "nginx".
+
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_BIND_SERVICE
+      - CHOWN
+      - SETGID
+      - SETUID
+
+                                                           #  - Límite de media CPU y 128 MB de RAM.
+
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 128M
+
+
+                                                                         # ===========
+                                                                         # |  REDES  |
+                                                                         # ===========
+
+                                          #  - internal → base de datos ↔ API. internal: true = sin salida a internet.
+                                                                    #  - edge → API ↔ Nginx.
+
+networks:
+  internal:
+    internal: true
+  edge:
+
+
+                                                                       # ===============
+                                                                       # |  VOLÚMENES  |
+                                                                       # ===============
+
+                                        #  - db_data → datos de PostgreSQL (se borran solo con: docker compose down -v).
+                                                               #  - nginx_cache → caché de Nginx.
+
+volumes:
+  db_data:
+  nginx_cache:
