@@ -1,0 +1,32 @@
+                                                                     # ====================
+                                                                     #  |  DOCKERIGNORE  |
+                                                                     # ====================
+
+
+                                          #  Archivos que NO se copian al contenedor de la API al construir la imagen.
+                                                   #  Uso: lo usa docker compose up --build automáticamente.
+
+
+
+
+                                                                     # ====================
+                                                                     #  |  DEPENDENCIAS  |
+                                                                     # ====================
+
+
+                                                  #  1.- node_modules se instala DENTRO del contenedor (Linux).
+                                                                 #Los de Windows no sirven ahí.
+
+                                                                            node_modules
+                                                                            npm-debug.log
+
+
+                                                                       # ================
+                                                                       #  |  SECRETOS  |
+                                                                       # ================
+
+
+                                       #  1.- Los .env no van dentro de la imagen: Docker pasa las variables con env_file.
+
+                                                                            .env.example
+                                                                               .env
