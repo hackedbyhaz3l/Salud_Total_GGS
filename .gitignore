@@ -1,0 +1,65 @@
+                                                                      # =================
+                                                                      #  |  GITIGNORE  |
+                                                                      # =================
+
+
+                                                        #  1.- Archivos y carpetas que NO se suben a GitHub.
+                                                            #  2.- Uso: git los ignora automáticamente.
+
+
+
+
+                                                                         # ============
+                                                                         #  |  LOGS  |
+                                                                         # ============
+
+
+                                               #  1.- Archivos de registro: cambian todo el tiempo y no son código.
+
+*.log
+hardening/logs/
+
+
+                                                                       # ================
+                                                                       #  |  SECRETOS  |
+                                                                       # ================
+
+
+                                         #  2.- Contraseñas y claves reales. NUNCA se suben; se comparte el .env.example.
+
+.env
+.env.prod
+
+
+                                                                 # ============================
+                                                                 #  |  DATOS Y DEPENDENCIAS  |
+                                                                 # ============================
+
+
+                                                           #  1.- db_data/ → datos de la base de datos.
+
+                                                       #  2.- node_modules/ → se reinstala con npm install.
+
+db_data/
+node_modules/
+
+
+                                                                # =============================
+                                                                #  |  SOLO DESARROLLO LOCAL  |
+                                                                # =============================
+
+
+                                     #  1.- El override y los usuarios de prueba solo existen en tu compu, no en producción.
+
+                                                        #  - Certificados HTTPS reales (nunca al repo).
+certbot/
+
+                                                       #  - Documentos exportados y carpetas temporales.
+*.pdf
+*.docx
+Outputs/
+.tmp_cmp/
+
+                                                                    #  - Basura del sistema.
+Thumbs.db
+.DS_Store
