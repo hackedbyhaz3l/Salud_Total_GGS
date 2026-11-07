@@ -482,4 +482,4 @@ docker exec -it salud_total_db psql -U postgres -d salud_total
 | Cambié `schema.sql` y no se aplica | Los scripts de init solo corren con volumen nuevo: `docker compose down -v` |
 ---
 
-<p align="center"><b>Salud Total</b> · Proyecto académico · Universidad Amerike</p>
+<p align="center"><b>Salud Total</b> · Proyecto académico · Universidad Amerike · TILINES TEAM </p>
