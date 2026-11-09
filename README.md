@@ -10,9 +10,9 @@
   <img src="https://img.shields.io/badge/npm%20audit-0%20vulnerabilidades-brightgreen" alt="npm audit">
 </p>
 
-Sistema web para administrar las clínicas de **Salud Total**, que son citas, pacientes, consultas, cobros e inventario, con control de acceso por roles y una infraestructura endurecida (hardened) desde el diseño.
+Sistema web para administrar las clínicas de **Salud Total**, que son citas, pacientes, consultas, cobros e inventario, con control de acceso por roles y una infraestructura endurecida (hardened) desde el diseño, muajejeejej.
 
-Lo armamos con herramientas 100% gratuitas y pensando en seguridad primero: la base de datos y la API nunca quedan expuestas a internet, todo pasa por Nginx con TLS, y fail2ban banea a quien intente abusar del sistema.
+Lo armamos con herramientas 100% gratuitas y pensando en seguridad primero, la base de datos y la API nunca quedan expuestas a internet, todo pasa por Nginx con TLS, y fail2ban banea a quien intente abusar del sistema.
 
 ## Inicio rápido
 
