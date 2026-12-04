@@ -307,6 +307,11 @@ if (iniciarLayout('inventario')) {
   $('filtroSucursal').innerHTML = '<option value="">Todas</option>' + opciones;
   $('m_origen').innerHTML = opciones;
   $('m_destino').innerHTML = opciones;
-  cargarInsumos();
+
+                         //  //  - Si llega desde Inicio con ?movimiento=1, abre el formulario de movimiento cuando cargan los insumos.
+
+  cargarInsumos().then(() => {
+    if (puedeMover && new URLSearchParams(location.search).has('movimiento')) abrirMovimiento();
+  });
   cargarMovimientos();
 }

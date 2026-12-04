@@ -692,6 +692,122 @@ nav {
 .tabla td.tachada { text-decoration: line-through; opacity: 0.6; }
 
 
+
+                                                                      /* ============== */
+                                                                      /*  |  INICIO  |  */
+                                                                      /* ============== */
+
+
+                       /*  1.- .fecha-hoy → la fecha a la derecha del saludo.   .inicio-grid → agenda y accesos rápidos lado a lado.  */
+
+                                   /*  2.- .atajos / .atajo → botones grandes de accesos rápidos (título y descripción).  */
+
+.fecha-hoy {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+
+.inicio-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 0 32px;
+  align-items: start;
+}
+
+.titulo-seccion {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 32px 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 3px solid var(--ink);
+}
+
+.titulo-seccion.primero { margin-top: 16px; }
+.titulo-seccion .subtitulo { margin: 0; padding: 0; border: 0; }
+
+.inicio-grid:has(> section[hidden] + section[hidden]) { grid-template-columns: minmax(0, 1fr); }
+
+.atajos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 14px;
+}
+
+.atajo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 18px;
+  background: var(--card);
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.atajo b    { font-size: 15px; font-weight: 900; text-transform: uppercase; }
+.atajo span { font-size: 12px; color: var(--muted); }
+.atajo:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); background: var(--ink); color: var(--card); }
+.atajo:hover span { color: var(--card); }
+
+.kpi.cargando { opacity: 0.5; }
+
+@media (max-width: 900px) {
+  .inicio-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+
+
+                                                                     /* ================ */
+                                                                     /*  |  BITÁCORA  |  */
+                                                                     /* ================ */
+
+#vista-auditoria > .kpis,
+#vista-servidor > .kpis { margin-bottom: 28px; }
+
+
+                                    /*  1.- .pestanas / .pestana → botones Auditoría y Servidor (la activa va en negro).  */
+
+                                /*  2.- Badges de acciones: login, login fallido (rojo), logout, crear, modificar y borrar.  */
+
+                                  /*  3.- Badges de estado HTTP: 2xx correcto, 4xx rechazado (punteado), 5xx error (rojo).  */
+
+.pestanas { display: flex; gap: 0; border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+
+.pestana {
+  padding: 10px 18px;
+  background: var(--card);
+  color: var(--ink);
+  border: 0;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.pestana + .pestana { border-left: 3px solid var(--ink); }
+.pestana.activa { background: var(--ink); color: var(--card); }
+
+.badge.acc-login     { background: var(--ink); color: var(--card); }
+.badge.acc-fallido   { background: var(--err); border-color: var(--err); color: var(--card); }
+.badge.acc-logout    { color: var(--muted); }
+.badge.acc-crear     { border-color: var(--ink); }
+.badge.acc-modificar { border-style: dashed; }
+.badge.acc-borrar    { border-color: var(--err); color: var(--err); }
+
+.badge.est-ok  { color: var(--muted); }
+.badge.est-4xx { border-style: dashed; }
+.badge.est-5xx { background: var(--err); border-color: var(--err); color: var(--card); }
+
+
                                                                     /* ================== */
                                                                     /*  |  RESPONSIVE  |  */
                                                                     /* ================== */

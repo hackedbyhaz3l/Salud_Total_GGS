@@ -43,6 +43,7 @@ const MODULOS = [
   { id: 'cobros',     nombre: 'Cobros',     url: 'cobros.html',     listo: true,  roles: ['cajero', 'recepcion', 'administrador', 'director'], desc: 'Cobros, formas de pago y corte de caja.' },
   { id: 'inventario', nombre: 'Inventario', url: 'inventario.html', listo: true,  roles: ['administrador', 'recepcion', 'director'], desc: 'Existencias y movimientos.' },
   { id: 'panel',      nombre: 'Panel',      url: 'panel.html',      listo: true,  roles: ['director', 'administrador'], desc: 'Indicadores del día y del mes.' },
+  { id: 'bitacora',   nombre: 'Bitácora',   url: 'bitacora.html',   listo: true,  roles: ['director', 'administrador'], desc: 'Quién hizo qué, logins y logs del servidor.' },
 ];
 
 function puede(roles) {

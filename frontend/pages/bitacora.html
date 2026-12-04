@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+
+                                                            <!-- ============================== -->
+                                                            <!--  |  BITÁCORA — SALUD TOTAL  |  -->
+                                                            <!-- ============================== -->
+
+            <!--  1.- Auditoría (quién hizo qué y cuándo) y logs del servidor. Solo Director y Administrador. La lógica está en js/bitacora.js.  -->
+
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salud Total | Bitácora</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/modulos.css">
+</head>
+<body>
+
+
+                                                                     <!-- ============ -->
+                                                                     <!--  |  MENÚ  |  -->
+                                                                     <!-- ============ -->
+                                                  <!--  1.- Lo dibuja layout.js según el rol del usuario.  -->
+  <nav id="nav"></nav>
+
+
+                                                                   <!-- ================= -->
+                                                                   <!--  |  CONTENIDO  |  -->
+                                                                   <!-- ================= -->
+  <main>
+    <div class="titulo-modulo">
+      <h2>Bitácora</h2>
+      <div class="pestanas" role="tablist">
+        <button class="pestana activa" data-pestana="auditoria" role="tab">Auditoría</button>
+        <button class="pestana" data-pestana="servidor" role="tab">Servidor</button>
+      </div>
+    </div>
+
+                                            <!--  1.- Pestaña Auditoría: resumen de hoy, filtros y movimientos.  -->
+    <section id="vista-auditoria">
+      <div class="kpis" id="kpisBitacora"></div>
+
+      <div class="toolbar">
+        <div class="campo"><label for="fUsuario">Usuario</label><select id="fUsuario"><option value="">Todos</option></select></div>
+        <div class="campo"><label for="fAccion">Acción</label>
+          <select id="fAccion">
+            <option value="">Todas</option>
+            <option value="LOGIN">Login</option>
+            <option value="LOGIN_FALLIDO">Login fallido</option>
+            <option value="LOGOUT">Logout</option>
+            <option value="INSERT">Crear</option>
+            <option value="UPDATE">Modificar</option>
+            <option value="DELETE">Borrar</option>
+          </select>
+        </div>
+        <div class="campo"><label for="fTabla">Módulo</label>
+          <select id="fTabla">
+            <option value="">Todos</option>
+            <option value="pacientes">Pacientes</option>
+            <option value="citas">Citas</option>
+            <option value="consultas">Consultas</option>
+            <option value="cobros">Cobros</option>
+            <option value="inventario">Inventario</option>
+            <option value="medicos">Médicos</option>
+          </select>
+        </div>
+        <div class="campo"><label for="fDesde">Desde</label><input id="fDesde" type="date"></div>
+        <div class="campo"><label for="fHasta">Hasta</label><input id="fHasta" type="date"></div>
+        <button class="btn sec" id="btnLimpiar">Limpiar</button>
+      </div>
+
+      <div class="tabla-wrap">
+        <table class="tabla">
+          <thead><tr><th>Fecha y hora</th><th>Usuario</th><th>Acción</th><th>Módulo</th><th>Registro</th><th>IP</th><th>Detalle</th></tr></thead>
+          <tbody id="tbAuditoria"></tbody>
+        </table>
+      </div>
+      <div class="paginacion" id="paginacion"></div>
+    </section>
+
+                          <!--  2.- Pestaña Servidor: peticiones a la API y errores (en memoria, se vacían al reiniciar la API).  -->
+    <section id="vista-servidor" hidden>
+      <div class="kpis" id="kpisServidor"></div>
+
+      <div class="toolbar">
+        <div class="campo"><label for="fEstado">Mostrar</label>
+          <select id="fEstado">
+            <option value="">Todas las peticiones</option>
+            <option value="ok">Correctas (2xx)</option>
+            <option value="4xx">Rechazadas (4xx)</option>
+            <option value="5xx">Errores (5xx)</option>
+          </select>
+        </div>
+        <button class="btn sec" id="btnActualizar">Actualizar</button>
+        <p class="muted">Se guardan las últimas 300. Se borran al reiniciar la API.</p>
+      </div>
+
+      <div class="titulo-seccion"><p class="subtitulo">Errores</p></div>
+      <div class="tabla-wrap">
+        <table class="tabla">
+          <thead><tr><th>Hora</th><th>Ruta</th><th>Mensaje</th><th>Código</th><th>Usuario</th></tr></thead>
+          <tbody id="tbErrores"></tbody>
+        </table>
+      </div>
+
+      <div class="titulo-seccion"><p class="subtitulo">Peticiones</p></div>
+      <div class="tabla-wrap">
+        <table class="tabla">
+          <thead><tr><th>Hora</th><th>Método</th><th>Ruta</th><th>Estado</th><th>Tiempo</th><th>Usuario</th><th>IP</th></tr></thead>
+          <tbody id="tbPeticiones"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="aviso" class="aviso"></div>
+
+
+                                                                    <!-- =============== -->
+                                                                    <!--  |  SCRIPTS  |  -->
+                                                                    <!-- =============== -->
+                                               <!--  1.- Orden: api.js → layout.js → script de la pantalla.  -->
+  <script src="../js/api.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/bitacora.js"></script>
+</body>
+</html>

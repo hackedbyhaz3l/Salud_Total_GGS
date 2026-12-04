@@ -92,6 +92,8 @@ salud_total/
 |       |                      
 |       |                    
 |       |
+|       |-- logs.js             Guarda las últimas 300 peticiones y errores (se borran al reiniciar la API).
+|       |
 |       |-- middlewares/        Filtros que corren antes/después.
 |       |
 |       |   |-- auth.js         Revisa el token (válido, no vencido, no revocado).                 
@@ -110,7 +112,8 @@ salud_total/
 |       |   |-- consultas.js    /consultas, estudios, recetas y PDF de la receta (pdfkit).
 |       |   |-- cobros.js       /cobros: cobrar, pendientes, resumen y corte de caja.
 |       |   |-- inventario.js   /inventario: insumos, lotes y movimientos que mueven el stock (FEFO).
-|       |   `-- panel.js        /panel (resumen para el director).
+|       |   |-- panel.js        /panel (resumen para el director).
+|       |   `-- bitacora.js     /bitacora: auditoría, logins fallidos y logs del servidor.
 |       |
 |       `-- validators/         Reglas de qué datos se aceptan
 |       |
@@ -145,6 +148,7 @@ salud_total/
 |   |-- pages/cobros.html       Caja: cobrar consultas, varias formas de pago, cambio y corte de caja.
 |   |-- pages/inventario.html   Existencias por sucursal, lotes con caducidad, entradas, salidas y traspasos.
 |   |-- pages/panel.html        Director/Admin: indicadores de hoy y del mes, gráfica de ingresos, médicos e inventario.
+|   |-- pages/bitacora.html     Director/Admin: quién hizo qué, logins fallidos y logs del servidor.
 |   |-- css/styles.css          Diseño con estilo minimalista.
 |   |-- css/modulos.css         Menú, tarjetas, tablas y formularios de las pantallas internas.
 |   `-- js/
@@ -165,6 +169,8 @@ salud_total/
 |       |-- inventario.js       Lógica de la pantalla de inventario.
 |       |
 |       |-- panel.js            Lógica del panel: tarjetas, gráfica de 30 días y comparativos.
+|       |
+|       |-- bitacora.js         Lógica de la bitácora: pestañas Auditoría y Servidor, filtros y páginas.
 |       |
 |       `-- dashboard.js        Muestra el saludo y las tarjetas de los módulos del rol.
 |                             

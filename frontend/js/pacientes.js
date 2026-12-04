@@ -174,5 +174,8 @@ if (iniciarLayout('pacientes')) {
     }
   });
 
+                                     //  //  - Si llega desde Inicio con ?nuevo=1, abre el formulario de registro directo.
+
   cargar();
+  if (puedeEditar && new URLSearchParams(location.search).has('nuevo')) abrirForm();
 }

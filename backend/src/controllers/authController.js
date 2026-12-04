@@ -75,9 +75,11 @@ async function login(req, res) {
 
 
                         //  Si no existe o está desactivado: se compara contra HASH_FALSO (mismo tiempo) y se manda un mensaje genérico.
+                  //  Cada intento fallido queda en la bitácora como LOGIN_FALLIDO (con el correo que intentaron), para detectar fuerza bruta.
 
   if (!usuario || !usuario.activo) {
     await bcrypt.compare(password, HASH_FALSO);
+    await registrarAuditoria(usuario ? usuario.id : null, 'LOGIN_FALLIDO', null, null, req, { email, motivo: usuario ? 'usuario desactivado' : 'correo no registrado' });
     return res.status(401).json({ error: 'Credenciales inválidas' });
   }
 
@@ -85,6 +87,7 @@ async function login(req, res) {
                                                            //  3. Comparar contraseña contra el hash.
   const ok = await bcrypt.compare(password, usuario.password_hash);
   if (!ok) {
+    await registrarAuditoria(usuario.id, 'LOGIN_FALLIDO', null, null, req, { email, motivo: 'contraseña incorrecta' });
     return res.status(401).json({ error: 'Credenciales inválidas' });
   }
 

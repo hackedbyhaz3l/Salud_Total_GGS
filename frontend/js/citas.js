@@ -225,5 +225,10 @@ if (iniciarLayout('citas')) {
 
 
   $('filtroFecha').value = hoy();
-  cargarCatalogos().then(cargar);
+
+                             //  //  - Si llega desde Inicio con ?nueva=1, abre el formulario de cita en cuanto cargan los médicos.
+
+  cargarCatalogos().then(cargar).then(() => {
+    if (puedeEditar && new URLSearchParams(location.search).has('nueva')) abrirForm();
+  });
 }

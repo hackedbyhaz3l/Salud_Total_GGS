@@ -10,9 +10,9 @@
   <img src="https://img.shields.io/badge/npm%20audit-0%20vulnerabilidades-brightgreen" alt="npm audit">
 </p>
 
-Sistema web para administrar las clínicas de **Salud Total**, que son citas, pacientes, consultas, cobros e inventario, con control de acceso por roles y una infraestructura endurecida (hardened) desde el diseño, muajejeejej.
+Sistema web para administrar las clínicas de **Salud Total**, que son citas, pacientes, consultas, cobros e inventario, con control de acceso por roles y una infraestructura endurecida (hardened) desde el diseño.
 
-Lo armamos con herramientas 100% gratuitas y pensando en seguridad primero, la base de datos y la API nunca quedan expuestas a internet, todo pasa por Nginx con TLS, y fail2ban banea a quien intente abusar del sistema.
+Lo armamos con herramientas 100% gratuitas y pensando en seguridad primero: la base de datos y la API nunca quedan expuestas a internet, todo pasa por Nginx con TLS, y fail2ban banea a quien intente abusar del sistema.
 
 ## Inicio rápido
 
@@ -49,24 +49,37 @@ Cuando `db` y `backend` salgan **healthy**, abre `frontend/index.html` con **Liv
 
 7. [Seguridad](#seguridad)
 
-8. [Comandos útiles](#comandos-útiles)
+8. [Bitácora y logs](#bitácora-y-logs)
 
-9. [Problemas comunes](#problemas-comunes)
+9. [Comandos útiles](#comandos-útiles)
+
+10. [Problemas comunes](#problemas-comunes)
 
 
 ## Stack
 
 
-| Capa | Tecnología |
-|---|---|
-| Frontend | HTML, CSS y JavaScript puro diseño minimalista. |
-| Backend | Node.js 20 + Express 4. |
-| Base de datos | PostgreSQL 16. |
-| Auth | JWT (30 min, con refresh y revocación) + bcrypt. |
-| Validación | Zod. |
-| Contenedores | Docker + Docker Compose. |
-| Proxy / TLS | Nginx + Certbot (Let's Encrypt). |
-| Protección | Helmet, express-rate-limit, fail2ban. |
+```text
+|-------------------|------------------------------------------------------|
+|       Capa        |                      Tecnología                      |
+|-------------------|------------------------------------------------------|
+|     Frontend      |   HTML, CSS y JavaScript puro diseño minimalista.    |
+|-------------------|------------------------------------------------------|
+|      Backend      |               Node.js 20 + Express 4.                |
+|-------------------|------------------------------------------------------|
+|   Base de datos   |                    PostgreSQL 16.                    |
+|-------------------|------------------------------------------------------|
+|       Auth        |   JWT (30 min, con refresh y revocación) + bcrypt.   |
+|-------------------|------------------------------------------------------|
+|    Validación     |                         Zod.                         |
+|-------------------|------------------------------------------------------|
+|   Contenedores    |               Docker + Docker Compose.               |
+|-------------------|------------------------------------------------------|
+|    Proxy / TLS    |           Nginx + Certbot (Let's Encrypt).           |
+|-------------------|------------------------------------------------------|
+|    Protección     |        Helmet, express-rate-limit, fail2ban.         |
+|-------------------|------------------------------------------------------|
+```
 
 
 
@@ -81,15 +94,16 @@ salud_total/
 │   └── src/
 │       ├── controllers/          # Lógica (auth, citas).
 │       ├── db/pool.js            # Conexión a PostgreSQL.
-│       ├── middlewares/          # auth (JWT), roles, validate, audit.
-│       ├── routes/               # auth, citas, pacientes, medicos, consultas, cobros, inventario, panel.
+│       ├── logs.js               # Últimas 300 peticiones y errores del servidor (en memoria).
+│       ├── middlewares/          # auth (JWT), roles, validate, audit, errores.
+│       ├── routes/               # auth, citas, pacientes, medicos, consultas, cobros, inventario, panel, bitacora.
 │       └── validators/           # Esquemas Zod de cada módulo.
 │
 ├── frontend/
 │   ├── index.html                # Login.
-│   ├── pages/                    # dashboard, pacientes, citas, consultas, cobros, inventario y panel.
+│   ├── pages/                    # dashboard, pacientes, citas, consultas, cobros, inventario, panel y bitacora.
 │   ├── css/styles.css
-│   └── js/                       # api, auth, layout (menú por rol), dashboard, pacientes, citas, consultas, cobros, inventario y panel.
+│   └── js/                       # api, auth, layout (menú por rol), dashboard, pacientes, citas, consultas, cobros, inventario, panel y bitacora.
 │
 ├── db/
 │   ├── schema.sql                # Tablas, RLS y datos semilla.
@@ -113,13 +127,21 @@ salud_total/
 
 ## Roles del sistema
 
-| Rol | Qué puede hacer |
-|---|---|
-| **Director** | Acceso total, incluidas finanzas y panel. |
-| **Administrador** | Gestión operativa de una o varias sucursales. |
-| **Médico** | Solo sus pacientes, consultas, estudios y recetas. |
-| **Recepción** | Agenda, pacientes y cobros, **sin ver diagnósticos.** |
-| **Cajero** | Cobros y corte de caja. |
+```text
+|-------------------|--------------------------------------------------------|
+|        Rol        |                    Qué puede hacer                     |
+|-------------------|--------------------------------------------------------|
+|     Director      |       Acceso total, incluidas finanzas y panel.        |
+|-------------------|--------------------------------------------------------|
+|   Administrador   |     Gestión operativa de una o varias sucursales.      |
+|-------------------|--------------------------------------------------------|
+|      Médico       |   Solo sus pacientes, consultas, estudios y recetas.   |
+|-------------------|--------------------------------------------------------|
+|     Recepción     |   Agenda, pacientes y cobros, sin ver diagnósticos.    |
+|-------------------|--------------------------------------------------------|
+|      Cajero       |                Cobros y corte de caja.                 |
+|-------------------|--------------------------------------------------------|
+```
 
 Los médicos solo pueden ver sus propias consultas gracias a **Row Level Security** en PostgreSQL.
 
@@ -152,7 +174,7 @@ CORS_ORIGIN=http://127.0.0.1:5500,http://localhost:5500
 
 > Pon contraseñas y `JWT_SECRET` propios.
 
->Nunca uses los del `.env.example`, como consejo y recomendacion.
+> Nunca uses los del `.env.example`, como consejo y recomendación.
 
 > Generar un secreto: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`
 
@@ -194,13 +216,21 @@ En VS Code: clic derecho en `frontend/index.html` → **Open with Live Server**.
 
 Contraseña de todos: **`SaludTotal2026`**
 
-| Correo | Rol |
-|---|---|
-| director@saludtotal.com | Director |
-| admin@saludtotal.com | Administrador |
-| medico@saludtotal.com | Medico |
-| recepcion@saludtotal.com | Recepcion |
-| cajero@saludtotal.com | Cajero |
+```text
+|------------------------------|-------------------|
+|            Correo            |        Rol        |
+|------------------------------|-------------------|
+|   director@saludtotal.com    |     Director      |
+|------------------------------|-------------------|
+|     admin@saludtotal.com     |   Administrador   |
+|------------------------------|-------------------|
+|    medico@saludtotal.com     |      Médico       |
+|------------------------------|-------------------|
+|   recepcion@saludtotal.com   |     Recepción     |
+|------------------------------|-------------------|
+|    cajero@saludtotal.com     |      Cajero       |
+|------------------------------|-------------------|
+```
 
 
 > En Windows, si PowerShell bloquea `npm`, usa `npm.cmd`.
@@ -319,32 +349,59 @@ sudo fail2ban-client status
 
 Base: `/api/v1` — todas las rutas (menos login y salud) requieren `Authorization: Bearer <token>`.
 
-| Método | Ruta | Roles |
-|---|---|---|
-| GET | `/salud` | público |
-| POST | `/auth/login` | público (5 intentos / 15 min) |
-| POST | `/auth/refresh` | autenticado |
-| POST | `/auth/logout` | autenticado |
-| GET | `/citas` | todos menos cajero (médico: suyas) |
-| POST | `/citas` | recepcion, administrador. |
-| PUT | `/citas/:id` | recepcion, administrador. |
-| PATCH | `/citas/:id/cancelar` | recepcion, administrador. |
-| POST | `/pacientes` | recepcion, administrador |
-| GET | `/pacientes` | todos menos cajero |
-| GET | `/pacientes/:id` | todos menos cajero |
-| PUT | `/pacientes/:id` | recepcion, administrador |
-| GET | `/pacientes/:id/expediente` | medico, administrador, director |
-| POST | `/consultas` | medico |
-| POST | `/consultas/:id/estudios` | medico |
-| POST | `/consultas/:id/receta` | medico |
-| GET | `/consultas/recetas/:id/pdf` | medico, administrador, director |
-| GET | `/cobros` | todos menos medico (cajero: suyos) |
-| POST | `/cobros` | cajero, recepcion, administrador |
-| GET | `/cobros/servicios` | todos menos medico |
-| GET | `/cobros/pendientes` | cajero, recepcion, administrador |
-| GET | `/cobros/resumen` | cajero, recepcion, administrador |
-| POST | `/cobros/corte` | cajero, recepcion, administrador |
-| GET | `/cobros/cortes` | todos menos medico |
+```text
+|------------|--------------------------------|----------------------------------------|
+|   Método   |              Ruta              |                 Roles                  |
+|------------|--------------------------------|----------------------------------------|
+|    GET     |             /salud             |                público                 |
+|------------|--------------------------------|----------------------------------------|
+|    POST    |          /auth/login           |     público (5 intentos / 15 min)      |
+|------------|--------------------------------|----------------------------------------|
+|    POST    |         /auth/refresh          |              autenticado               |
+|------------|--------------------------------|----------------------------------------|
+|    POST    |          /auth/logout          |              autenticado               |
+|------------|--------------------------------|----------------------------------------|
+|    GET     |             /citas             |   todos menos cajero (médico: suyas)   |
+|------------|--------------------------------|----------------------------------------|
+|    POST    |             /citas             |       recepcion, administrador.        |
+|------------|--------------------------------|----------------------------------------|
+|    PUT     |           /citas/:id           |       recepcion, administrador.        |
+|------------|--------------------------------|----------------------------------------|
+|   PATCH    |      /citas/:id/cancelar       |       recepcion, administrador.        |
+|------------|--------------------------------|----------------------------------------|
+|    POST    |           /pacientes           |        recepcion, administrador        |
+|------------|--------------------------------|----------------------------------------|
+|    GET     |           /pacientes           |           todos menos cajero           |
+|------------|--------------------------------|----------------------------------------|
+|    GET     |         /pacientes/:id         |           todos menos cajero           |
+|------------|--------------------------------|----------------------------------------|
+|    PUT     |         /pacientes/:id         |        recepcion, administrador        |
+|------------|--------------------------------|----------------------------------------|
+|    GET     |   /pacientes/:id/expediente    |    medico, administrador, director     |
+|------------|--------------------------------|----------------------------------------|
+|    POST    |           /consultas           |                 medico                 |
+|------------|--------------------------------|----------------------------------------|
+|    POST    |    /consultas/:id/estudios     |                 medico                 |
+|------------|--------------------------------|----------------------------------------|
+|    POST    |     /consultas/:id/receta      |                 medico                 |
+|------------|--------------------------------|----------------------------------------|
+|    GET     |   /consultas/recetas/:id/pdf   |    medico, administrador, director     |
+|------------|--------------------------------|----------------------------------------|
+|    GET     |            /cobros             |   todos menos medico (cajero: suyos)   |
+|------------|--------------------------------|----------------------------------------|
+|    POST    |            /cobros             |    cajero, recepcion, administrador    |
+|------------|--------------------------------|----------------------------------------|
+|    GET     |       /cobros/servicios        |           todos menos medico           |
+|------------|--------------------------------|----------------------------------------|
+|    GET     |       /cobros/pendientes       |    cajero, recepcion, administrador    |
+|------------|--------------------------------|----------------------------------------|
+|    GET     |        /cobros/resumen         |    cajero, recepcion, administrador    |
+|------------|--------------------------------|----------------------------------------|
+|    POST    |         /cobros/corte          |    cajero, recepcion, administrador    |
+|------------|--------------------------------|----------------------------------------|
+|    GET     |         /cobros/cortes         |           todos menos medico           |
+|------------|--------------------------------|----------------------------------------|
+```
 
 
 ### Actualizar una base que ya existe (migración de Cobros)
@@ -365,17 +422,37 @@ docker compose up -d --build backend
 - El total lo calcula el backend con los precios de `servicios`; los pagos deben sumar exactamente el total.
 
 
-| GET | `/inventario/insumos` | administrador, recepcion, director |
-|---|---|---|
-| POST | `/inventario/insumos` | administrador |
-| PUT | `/inventario/insumos/:id` | administrador |
-| GET | `/inventario/insumos/:id/lotes` | administrador, recepcion, director |
-| POST | `/inventario/movimientos` | administrador, recepcion |
-| GET | `/inventario/movimientos` | administrador, recepcion, director |
-| GET | `/panel/resumen` | director, administrador |
-| GET | `/panel/inventario-critico` | director, administrador |
-| GET | `/medicos` | todos (con sesión) |
-| POST | `/medicos` | administrador |
+```text
+|----------|-----------------------------------|----------------------------------------|
+|   GET    |        /inventario/insumos        |   administrador, recepcion, director   |
+|----------|-----------------------------------|----------------------------------------|
+|   POST   |        /inventario/insumos        |             administrador              |
+|----------|-----------------------------------|----------------------------------------|
+|   PUT    |      /inventario/insumos/:id      |             administrador              |
+|----------|-----------------------------------|----------------------------------------|
+|   GET    |   /inventario/insumos/:id/lotes   |   administrador, recepcion, director   |
+|----------|-----------------------------------|----------------------------------------|
+|   POST   |      /inventario/movimientos      |        administrador, recepcion        |
+|----------|-----------------------------------|----------------------------------------|
+|   GET    |      /inventario/movimientos      |   administrador, recepcion, director   |
+|----------|-----------------------------------|----------------------------------------|
+|   GET    |          /panel/resumen           |        director, administrador         |
+|----------|-----------------------------------|----------------------------------------|
+|   GET    |     /panel/inventario-critico     |        director, administrador         |
+|----------|-----------------------------------|----------------------------------------|
+|   GET    |             /bitacora             |        director, administrador         |
+|----------|-----------------------------------|----------------------------------------|
+|   GET    |         /bitacora/resumen         |        director, administrador         |
+|----------|-----------------------------------|----------------------------------------|
+|   GET    |        /bitacora/usuarios         |        director, administrador         |
+|----------|-----------------------------------|----------------------------------------|
+|   GET    |        /bitacora/servidor         |        director, administrador         |
+|----------|-----------------------------------|----------------------------------------|
+|   GET    |             /medicos              |           todos (con sesión)           |
+|----------|-----------------------------------|----------------------------------------|
+|   POST   |             /medicos              |             administrador              |
+|----------|-----------------------------------|----------------------------------------|
+```
 
 
 
@@ -421,7 +498,9 @@ docker compose up -d --build backend
 
 - Dependencias sin vulnerabilidades conocidas (`npm audit`: 0).
 
-- **Bitácora de auditoría** de logins y acciones; la API no puede editarla ni borrarla.
+- **Bitácora de auditoría** de logins, logins fallidos y acciones; la API no puede editarla ni borrarla.
+
+- **Logs del servidor** (pantalla Bitácora → Servidor): sin contraseñas, tokens, cuerpos ni query strings.
 
 - **Row Level Security**: cada médico solo ve sus consultas.
 
@@ -439,6 +518,150 @@ docker compose up -d --build backend
 - Bloqueo de archivos ocultos (`.env`, `.git`).
 
 - **fail2ban** contra rate-limit, escaneo de rutas y fuzzing.
+
+---
+
+
+
+
+## Bitácora y logs
+
+El sistema guarda **dos tipos de registro**, y los dos se ven en el menú **Bitácora**, solo para el director y el administrador.
+
+```text
+|---------------------|---------------------------------------|----------------------------------------------|
+|                     |         BITÁCORA DE AUDITORÍA         |              LOGS DEL SERVIDOR               |
+|---------------------|---------------------------------------|----------------------------------------------|
+|     Qué guarda      |       Quién hizo qué y cuándo.        |    Cada petición a la API y sus errores.     |
+|---------------------|---------------------------------------|----------------------------------------------|
+|     Dónde vive      |    En la tabla bitacora_auditoria.    |      En la memoria de la API (logs.js).      |
+|---------------------|---------------------------------------|----------------------------------------------|
+|     Cuánto dura     |             Para siempre.             |   Las últimas 300; se borran al reiniciar.   |
+|---------------------|---------------------------------------|----------------------------------------------|
+|   Se puede borrar   |   No, tiene REVOKE UPDATE y DELETE.   |           Sí, al reiniciar la API.           |
+|---------------------|---------------------------------------|----------------------------------------------|
+|       Pestaña       |              Auditoría.               |                  Servidor.                   |
+|---------------------|---------------------------------------|----------------------------------------------|
+|     Quién la ve     |       Director y administrador.       |          Director y administrador.           |
+|---------------------|---------------------------------------|----------------------------------------------|
+```
+
+### 1.- Bitácora de auditoría
+
+Cada vez que alguien entra, sale o cambia algo, se guarda **una fila** en `bitacora_auditoria`.
+
+```text
+Usuario hace algo
+   |
+   |-- Login / Logout   ->  authController.js   ->  registrarAuditoria()
+   |
+   `-- POST/PUT/DELETE  ->  ruta con auditar('tabla')
+                              |
+                              `-- res.on('finish'): solo si respondió 2xx  ->  INSERT en bitacora_auditoria
+```
+
+```text
+|-------------------|-----------------------------------------------------------------------------|--------------------------|
+|      ACCIÓN       |                              CUÁNDO SE GUARDA                               |     QUIÉN LA ESCRIBE     |
+|-------------------|-----------------------------------------------------------------------------|--------------------------|
+|       LOGIN       |                 Entra con su correo y contraseña correctos.                 |    authController.js     |
+|-------------------|-----------------------------------------------------------------------------|--------------------------|
+|   LOGIN_FALLIDO   |   El correo no existe, la contraseña está mal o el usuario está inactivo.   |    authController.js     |
+|-------------------|-----------------------------------------------------------------------------|--------------------------|
+|      LOGOUT       |                            Le da clic en Salir.                             |    authController.js     |
+|-------------------|-----------------------------------------------------------------------------|--------------------------|
+|      INSERT       |                         Un POST que respondió 2xx.                          |   middlewares/audit.js   |
+|-------------------|-----------------------------------------------------------------------------|--------------------------|
+|      UPDATE       |                      Un PUT o PATCH que respondió 2xx.                      |   middlewares/audit.js   |
+|-------------------|-----------------------------------------------------------------------------|--------------------------|
+|      DELETE       |                        Un DELETE que respondió 2xx.                         |   middlewares/audit.js   |
+|-------------------|-----------------------------------------------------------------------------|--------------------------|
+```
+
+Esto es lo que trae cada fila.
+
+```text
+|--------------------|-------------------------------------------------------------|
+|       CAMPO        |                           QUÉ ES                            |
+|--------------------|-------------------------------------------------------------|
+|       fecha        |        La hora exacta, en zona America/Mexico_City.         |
+|--------------------|-------------------------------------------------------------|
+|     usuario_id     |       Quién fue; queda vacío si el correo no existe.        |
+|--------------------|-------------------------------------------------------------|
+|       accion       |   LOGIN, LOGIN_FALLIDO, LOGOUT, INSERT, UPDATE o DELETE.    |
+|--------------------|-------------------------------------------------------------|
+|   tabla_afectada   |    Pacientes, citas, consultas, cobros, inventario, etc.    |
+|--------------------|-------------------------------------------------------------|
+|    registro_id     |          El número del registro, por ejemplo #34.           |
+|--------------------|-------------------------------------------------------------|
+|      detalle       |   Solo en los fallidos: el correo que usaron y el motivo.   |
+|--------------------|-------------------------------------------------------------|
+|     ip_origen      |                    Desde dónde se hizo.                     |
+|--------------------|-------------------------------------------------------------|
+```
+
+> La API tiene `REVOKE UPDATE, DELETE` sobre esta tabla: **aunque alguien hackee la API, no puede borrar sus huellas**.
+
+> Si hay muchos **LOGIN_FALLIDO** seguidos desde la misma IP, alguien está adivinando contraseñas por fuerza bruta.
+
+### 2.- Logs del servidor
+
+Todas las peticiones pasan por `registrarPeticiones` (en `logs.js`) **antes** del rate limit, así también se ven los **429**.
+
+```text
+Petición  ->  registrarPeticiones  ->  rate limit  ->  ruta  ->  respuesta
+                     |                                              |
+                     `------------  se guarda al terminar  <--------'
+
+Si truena algo  ->  middlewares/errores.js  ->  registrarError()  ->  tabla Errores
+```
+
+Se guardan en **memoria**, solo las últimas 300 y con las más nuevas arriba. Al reiniciar la API, empiezan en cero.
+
+```text
+|-------------------|---------------------------------------------------------|
+|       CAMPO       |                         QUÉ ES                          |
+|-------------------|---------------------------------------------------------|
+|       fecha       |                 La hora de la petición.                 |
+|-------------------|---------------------------------------------------------|
+|   metodo / ruta   |   Por ejemplo GET /api/v1/citas, sin los ?parámetros.   |
+|-------------------|---------------------------------------------------------|
+|      estado       |       200 = bien, 4xx = rechazada y 5xx = error.        |
+|-------------------|---------------------------------------------------------|
+|        ms         |       Lo que tardó; más de 1 s cuenta como lenta.       |
+|-------------------|---------------------------------------------------------|
+|   usuario / rol   |             Quién la hizo, si tenía sesión.             |
+|-------------------|---------------------------------------------------------|
+|        ip         |                  Desde dónde se hizo.                   |
+|-------------------|---------------------------------------------------------|
+```
+
+### 3.- Lo que nunca se guarda
+
+```text
+|-------------------------------|-----------------------------------------------------|
+|        NUNCA SE GUARDA        |                       POR QUÉ                       |
+|-------------------------------|-----------------------------------------------------|
+|         Contraseñas.          |   Ni en los fallidos; solo el correo y el motivo.   |
+|-------------------------------|-----------------------------------------------------|
+|          Tokens JWT.          |    Con un token robado se entra sin contraseña.     |
+|-------------------------------|-----------------------------------------------------|
+|   El cuerpo de la petición.   |        Trae los datos médicos del paciente.         |
+|-------------------------------|-----------------------------------------------------|
+|   El query string (?q=...).   |          Puede traer nombres o búsquedas.           |
+|-------------------------------|-----------------------------------------------------|
+|         /api/v1/salud         |    Docker la llama cada rato y solo hace ruido.     |
+|-------------------------------|-----------------------------------------------------|
+```
+
+### 4.- Consultarla por API
+
+```text
+GET /api/v1/bitacora?accion=LOGIN_FALLIDO&desde=2026-12-01&hasta=2026-12-04&pagina=1&limite=50
+GET /api/v1/bitacora/resumen      ->  movimientos, logins, fallidos y usuarios de hoy
+GET /api/v1/bitacora/usuarios     ->  lista para el filtro
+GET /api/v1/bitacora/servidor     ->  peticiones y errores en memoria
+```
 
 ---
 
@@ -471,15 +694,26 @@ docker exec -it salud_total_db psql -U postgres -d salud_total
 ## Problemas comunes
 
 
-| Síntoma | Solución |
-|---|---|
-| `No se pudo conectar con el servidor` | Revisa que la API esté arriba: `docker compose ps` y abre `http://127.0.0.1:3000/api/v1/salud` |
-| `Error de CORS en el navegador` | Agrega el origen exacto de Live Server a `CORS_ORIGIN` y reinicia el backend |
-| `Demasiados intentos` | Límite de login alcanzado; espera 15 min o `docker compose restart backend` |
-| `Credenciales inválidas` con usuarios de prueba | La DB se creó antes del seed: `docker compose down -v` y vuelve a levantar |
-| `permission denied for sequence` | Falta el `GRANT ... ON ALL SEQUENCES` al usuario de la API |
-| `npm.ps1 ... ejecución de scripts deshabilitada` | Usa `npm.cmd` o `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` |
-| Cambié `schema.sql` y no se aplica | Los scripts de init solo corren con volumen nuevo: `docker compose down -v` |
+```text
+|----------------------------------------------------|------------------------------------------------------------------------------------------------|
+|                      Síntoma                       |                                            Solución                                            |
+|----------------------------------------------------|------------------------------------------------------------------------------------------------|
+|        No se pudo conectar con el servidor         |   Revisa que la API esté arriba: docker compose ps y abre http://127.0.0.1:3000/api/v1/salud   |
+|----------------------------------------------------|------------------------------------------------------------------------------------------------|
+|           Error de CORS en el navegador            |           Agrega el origen exacto de Live Server a CORS_ORIGIN y reinicia el backend           |
+|----------------------------------------------------|------------------------------------------------------------------------------------------------|
+|                Demasiados intentos                 |           Límite de login alcanzado; espera 15 min o docker compose restart backend            |
+|----------------------------------------------------|------------------------------------------------------------------------------------------------|
+|   Credenciales inválidas con usuarios de prueba    |            La DB se creó antes del seed: docker compose down -v y vuelve a levantar            |
+|----------------------------------------------------|------------------------------------------------------------------------------------------------|
+|           permission denied for sequence           |                    Falta el GRANT ... ON ALL SEQUENCES al usuario de la API                    |
+|----------------------------------------------------|------------------------------------------------------------------------------------------------|
+|   npm.ps1 ... ejecución de scripts deshabilitada   |               Usa npm.cmd o Set-ExecutionPolicy -Scope CurrentUser RemoteSigned                |
+|----------------------------------------------------|------------------------------------------------------------------------------------------------|
+|          Cambié schema.sql y no se aplica          |           Los scripts de init solo corren con volumen nuevo: docker compose down -v            |
+|----------------------------------------------------|------------------------------------------------------------------------------------------------|
+```
+
 ---
 
-<p align="center"><b>Salud Total</b> · Proyecto académico · Universidad Amerike · TILINES TEAM </p>
+<p align="center"><b>Salud Total</b> · Proyecto académico · Universidad Amerike</p>

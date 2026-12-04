@@ -11,6 +11,8 @@
                        //  3.- Los errores de PostgreSQL se traducen a respuestas útiles, sin exponer detalles internos de la base de datos.
 
 
+const { registrarError } = require('../logs');
+
 const ERRORES_PG = {
   '23505': [409, 'El registro ya existe o el horario está ocupado.'],   // unique_violation
   '23503': [400, 'Hace referencia a un registro que no existe.'],       // foreign_key_violation
@@ -40,6 +42,11 @@ function noEncontrado(req, res) {
 
                                                           //  1.- peslint-disable-next-line no-unused-vars
 function manejarErrores(err, req, res, next) {
+
+                                       //  - Todo error queda en los logs del servidor (pestaña Servidor de la Bitácora).
+
+  registrarError(err, req);
+
                                                                 //  2.- JSON mal formado en el body
   if (err.type === 'entity.parse.failed') {
     return res.status(400).json({ error: 'JSON inválido' });

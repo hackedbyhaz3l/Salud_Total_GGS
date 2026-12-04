@@ -36,6 +36,8 @@ const cobrosRoutes = require('./src/routes/cobros');
 const inventarioRoutes = require('./src/routes/inventario');
 const panelRoutes = require('./src/routes/panel');
 const medicosRoutes = require('./src/routes/medicos');
+const bitacoraRoutes = require('./src/routes/bitacora');
+const { registrarPeticiones } = require('./src/logs');
 const { noEncontrado, manejarErrores } = require('./src/middlewares/errores');
 
 const app = express();
@@ -98,6 +100,10 @@ const limitadorGlobal = rateLimit({
   standardHeaders: true,
   legacyHeaders: false,
 });
+
+     //  - Guarda cada petición (método, ruta, estado, tiempo) para la pestaña Servidor de la Bitácora. Va antes del límite para registrar también los 429.
+
+app.use('/api/', registrarPeticiones);
 app.use('/api/', limitadorGlobal);
 
 
@@ -120,6 +126,7 @@ app.use('/api/v1/cobros', cobrosRoutes);
 app.use('/api/v1/inventario', inventarioRoutes);
 app.use('/api/v1/panel', panelRoutes);
 app.use('/api/v1/medicos', medicosRoutes);
+app.use('/api/v1/bitacora', bitacoraRoutes);
 
 
                                                                        // ===============

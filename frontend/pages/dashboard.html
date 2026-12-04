@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 
-                                                            <!-- =============================== -->
-                                                            <!--  |  DASHBOARD — SALUD TOTAL  |  -->
-                                                            <!-- =============================== -->
+                                                             <!-- ============================ -->
+                                                             <!--  |  INICIO — SALUD TOTAL  |  -->
+                                                             <!-- ============================ -->
 
-                                 <!--  1.- Panel al que se llega después de iniciar sesión. La lógica está en js/dashboard.js.  -->
+         <!--  1.- Pantalla de inicio: resumen del día, accesos rápidos, agenda de hoy y módulos según el rol. La lógica está en js/dashboard.js.  -->
 
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Salud Total | Dashboard</title>
+  <title>Salud Total | Inicio</title>
   <link rel="stylesheet" href="../css/styles.css">
   <link rel="stylesheet" href="../css/modulos.css">
 </head>
@@ -20,7 +20,7 @@
                                                                      <!-- ============ -->
                                                                      <!--  |  MENÚ  |  -->
                                                                      <!-- ============ -->
-                                                   <!--  1.- Lo dibuja layout.js según el rol del usuario.  -->
+                                                  <!--  1.- Lo dibuja layout.js según el rol del usuario.  -->
   <nav id="nav"></nav>
 
 
@@ -28,20 +28,64 @@
                                                                    <!--  |  CONTENIDO  |  -->
                                                                    <!-- ================= -->
   <main>
-    <h2>Bienvenido, <span id="user"></span></h2>
-    <p class="rol-tag">Rol: <span id="rol"></span></p>
+    <div class="titulo-modulo">
+      <div>
+        <h2>Bienvenido, <span id="user"></span></h2>
+        <p class="rol-tag">Rol: <span id="rol"></span></p>
+      </div>
+      <p class="fecha-hoy" id="fechaHoy"></p>
+    </div>
 
+                                          <!--  1.- Números del día según el rol (citas, cobros, inventario...).  -->
+    <div class="titulo-seccion primero"><p class="subtitulo">Hoy</p></div>
+    <div class="kpis" id="kpis"></div>
+
+                                                  <!--  2.- Agenda de hoy y accesos rápidos lado a lado.  -->
+    <div class="inicio-grid">
+      <section id="secAgenda" hidden>
+        <div class="titulo-seccion">
+          <p class="subtitulo">Agenda de hoy</p>
+          <a class="btn sec chico" id="verAgenda" href="citas.html">Ver todo</a>
+        </div>
+        <div class="tabla-wrap">
+          <table class="tabla">
+            <thead><tr><th>Hora</th><th>Paciente</th><th id="thMedico">Médico</th><th>Estado</th></tr></thead>
+            <tbody id="tbAgenda"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="secCobrar" hidden>
+        <div class="titulo-seccion">
+          <p class="subtitulo">Por cobrar hoy</p>
+          <a class="btn sec chico" href="cobros.html">Ir a cobros</a>
+        </div>
+        <div class="tabla-wrap">
+          <table class="tabla">
+            <thead><tr><th>Hora</th><th>Paciente</th><th>Médico</th><th>Sucursal</th></tr></thead>
+            <tbody id="tbCobrar"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <div class="titulo-seccion"><p class="subtitulo">Accesos rápidos</p></div>
+        <div class="atajos" id="atajos"></div>
+      </section>
+    </div>
+
+                                                 <!--  3.- Tarjetas de los módulos que el rol puede usar.  -->
+    <div class="titulo-seccion"><p class="subtitulo">Módulos</p></div>
     <div id="content"></div>
   </main>
 
-                                                          <!--  1.- Aviso flotante (éxito / error).  -->
   <div id="aviso" class="aviso"></div>
 
 
                                                                     <!-- =============== -->
                                                                     <!--  |  SCRIPTS  |  -->
                                                                     <!-- =============== -->
-                                                <!--  1.- Orden: api.js → layout.js → script de la pantalla.  -->
+                                               <!--  1.- Orden: api.js → layout.js → script de la pantalla.  -->
   <script src="../js/api.js"></script>
   <script src="../js/layout.js"></script>
   <script src="../js/dashboard.js"></script>
